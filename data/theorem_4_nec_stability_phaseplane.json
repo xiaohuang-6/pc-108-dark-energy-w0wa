@@ -1,0 +1,144 @@
+{
+  "canonical_kg_trajectories": {
+    "models": [
+      {
+        "Omega_DE_0": 0.7,
+        "class": "thawing",
+        "model": "quadratic_V_half_m2_phi2",
+        "ratio_range_z_le_2": [
+          1.150961,
+          2.732066
+        ],
+        "ratio_wp0_over_1pw0": 1.150961,
+        "satisfies_CL_upper_envelope_0_to_3": true,
+        "scale_s": 0.791413,
+        "step_halving_dw0": "1.055e-13",
+        "w0": -0.88552267,
+        "wp0_dw_dlna": 0.13175899
+      },
+      {
+        "Omega_DE_0": 0.7,
+        "class": "thawing",
+        "model": "pngb_axion_f1p5",
+        "ratio_range_z_le_2": [
+          1.533159,
+          2.813547
+        ],
+        "ratio_wp0_over_1pw0": 1.533159,
+        "satisfies_CL_upper_envelope_0_to_3": true,
+        "scale_s": 1.407019,
+        "step_halving_dw0": "2.576e-14",
+        "w0": -0.97725241,
+        "wp0_dw_dlna": 0.03487568
+      },
+      {
+        "Omega_DE_0": 0.7,
+        "class": "thawing",
+        "model": "exponential_lam0p7",
+        "ratio_range_z_le_2": [
+          1.053047,
+          2.73087
+        ],
+        "ratio_wp0_over_1pw0": 1.053047,
+        "satisfies_CL_upper_envelope_0_to_3": true,
+        "scale_s": 2.353701,
+        "step_halving_dw0": "7.905e-14",
+        "w0": -0.92429604,
+        "wp0_dw_dlna": 0.07971985
+      },
+      {
+        "Omega_DE_0": 0.7,
+        "class": "freezing",
+        "model": "ratra_peebles_alpha2",
+        "ratio_range_z_le_2": [
+          -1.253214,
+          0.0
+        ],
+        "ratio_wp0_over_1pw0": -1.253214,
+        "satisfies_CL_upper_envelope_0_to_3": false,
+        "scale_s": 4.810734,
+        "step_halving_dw0": "3.412e-13",
+        "w0": -0.61156912,
+        "wp0_dw_dlna": -0.48678719
+      }
+    ],
+    "step_halving_raw_quad": "1.887e-14"
+  },
+  "integrated_nec_violation_certs": [
+    {
+      "a_cross": 0.69449541,
+      "case": "DR2_tab4_Union3",
+      "f_at_ax": 1.18656451,
+      "f_at_z3": 0.49868807,
+      "integrated_NEC_z3_to_zx_over_rho0": -0.22929215,
+      "nec_identity_vs_quad_ub": "6.271e-86",
+      "w0": -0.667,
+      "wa": -1.09,
+      "z_cross": 0.43989432
+    },
+    {
+      "a_cross": 0.71162791,
+      "case": "DR2_tab4_DESY5",
+      "f_at_ax": 1.12681222,
+      "f_at_z3": 0.54322241,
+      "integrated_NEC_z3_to_zx_over_rho0": -0.19452994,
+      "nec_identity_vs_quad_ub": "7.327e-86",
+      "w0": -0.752,
+      "wa": -0.86,
+      "z_cross": 0.40522876
+    },
+    {
+      "a_cross": 0.71428571,
+      "case": "DES_Y6_all",
+      "f_at_ax": 1.08954751,
+      "f_at_z3": 0.63508439,
+      "integrated_NEC_z3_to_zx_over_rho0": -0.15148771,
+      "nec_identity_vs_quad_ub": "4.603e-86",
+      "w0": -0.82,
+      "wa": -0.63,
+      "z_cross": 0.4
+    }
+  ],
+  "pade_and_coupled_identities": {
+    "coupled_one_plus_weff_times_rho": "p_phi + rho_m + rho_phi - rho_m0/a**3",
+    "coupled_phantom_necessary_condition": "rho_m(a) < rho_m0 * a^(-3)  (i.e. DM effective density increased relative to a^(-3) scaling)",
+    "pade_dw_dlna_at_z0": "2*eps0*eta0/3",
+    "pade_ratio_wp_over_1pw": "eta0",
+    "pade_w0": "2*eps0/3 - 1",
+    "shlivko_eta0_eq_3_equals_caldwell_linder_upper_envelope": true
+  },
+  "theorem": "Theorem 4: Vikman single-field phantom-crossing no-go, Caldwell-Linder phase-plane & KG ODEs, Pad\u00e9-w eta_0=3 identity, and exact NEC-violation integral",
+  "vikman_nogo": {
+    "cs2_standard": "Derivative(p(phi, X), X)/(2*X*Derivative(p(phi, X), (X, 2)) + Derivative(p(phi, X), X))",
+    "cs2_vikman_eq": "(w + 1)*rho / (2*X*rho_X)",
+    "degenerate_expansion_cases": [
+      {
+        "cs2_leading_coeff_of_dX": "1/(2*X0)",
+        "cs2_negative_on_one_side": true,
+        "m": 1,
+        "rho_plus_p_crosses_zero": true
+      },
+      {
+        "cs2_leading_coeff_of_dX": "1/(4*X0)",
+        "cs2_negative_on_one_side": true,
+        "m": 2,
+        "rho_plus_p_crosses_zero": false
+      },
+      {
+        "cs2_leading_coeff_of_dX": "1/(6*X0)",
+        "cs2_negative_on_one_side": true,
+        "m": 3,
+        "rho_plus_p_crosses_zero": true
+      },
+      {
+        "cs2_leading_coeff_of_dX": "1/(8*X0)",
+        "cs2_negative_on_one_side": true,
+        "m": 4,
+        "rho_plus_p_crosses_zero": false
+      }
+    ],
+    "rho": "2*X*p_X - p",
+    "rho_plus_p": "2*X*Derivative(p(phi, X), X)",
+    "vikman_eq_residual": "0"
+  }
+}

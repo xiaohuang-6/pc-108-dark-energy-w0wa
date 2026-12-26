@@ -1,0 +1,212 @@
+{
+  "catch_count": 10,
+  "catches": [
+    {
+      "category": "Inequality-direction reversal",
+      "id": "C1",
+      "location": "supplement.tex line 28 vs y6_combined_submission.tex line 157",
+      "paper": "2605.27221",
+      "summary": "Table S1 prints `w_0 < -1.3 (95% CL)` for DES Y6 3x2pt, reversing the main text `w_0 > -1.26 (95% CL)`; with flat prior [-3, -0.33] and w_p = -0.86 (+0.19/-0.14) at z_p = 0.30, the posterior hits the upper edge -0.33, so only a lower bound is valid."
+    },
+    {
+      "category": "Covariance / systematic-inclusion discrepancy + rounding + typo",
+      "id": "C2",
+      "location": "Table 3 (tab:alphas) vs official CobayaSampler ALL_GCcomb_{mean,cov}.txt",
+      "paper": "2503.14738",
+      "summary": "Table 3 caption claims systematic errors are included, yet ALL_GCcomb_cov.txt yields larger D_V/r_d errors across all 7 tracers: LRG3+ELG1 sigma(D_V/r_d) = 0.101006 vs 0.091 (+10.996%), r_(M,H) = -0.347233 vs -0.416 (delta_r = +0.0688), shifting DR2+CMBcomp+Union3 dchi2 from -14.017 (tab3) to -13.766 (cov). Lya D_M/r_d prints 38.988 vs exact 38.988974 (rounds to 38.989). Minor prose typo: 'maginalizing'."
+    },
+    {
+      "category": "Mathematical formula error",
+      "id": "C3",
+      "location": "Eq. (eq:wilk)",
+      "paper": "2511.07517",
+      "summary": "Prints CDF_{Delta chi^2}(log p | d.o.f.) = int_{-n}^{n} phi(t) dt; the chi^2 CDF takes the positive test statistic Delta chi^2_ML = -2 ln(L_ratio), not log p."
+    },
+    {
+      "category": "Nested-chi2 reporting, truncation & typos",
+      "id": "C4",
+      "location": "Table 8 & Table 9 (tab:cosmology, tab:tensions)",
+      "paper": "2511.07517",
+      "summary": "Table 8 reports Flat-wCDM chi^2 = 2244.5 > Flat-LCDM 2244.0 (posterior-median chi^2 vs Table 9 ML Delta chi^2_ML = 0.0). Table 9 prints Open LCDM Delta chi^2 = -5.6 as 2.3 sigma vs exact sqrt(5.6) = 2.3664 (rounds to 2.4 sigma). Also prints '-0.0063 +- +0.0037' (stray '+') and 'Wilk's'."
+    },
+    {
+      "category": "Incomplete/insufficient theorem conditions (5 counterexamples)",
+      "id": "C5",
+      "location": "Table 1 & Sec. 2.4 (eq:FullTCC)",
+      "paper": "2504.07791",
+      "summary": "Quintom-B conditions omit w_0 > -1 for CPL/EXP/JBP (CE-A, CE-B, CE-C are pure phantom for all a <= 1); asymptotic TCC omits w_a = 0, w_0 > -1/3 (CE-D) and conflates t->infty deceleration with the integrated finite-time TCC bound |w_a| > 1.202219562e-61 at w_0=-1 (CE-E)."
+    },
+    {
+      "category": "Independent quantitative verification",
+      "id": "C6",
+      "location": "Table 2 & Table 3 (tab:best-fit2, tab:bayes) & Eq. (eq:mirage)",
+      "paper": "2503.14743",
+      "summary": "All 6 rows of Table 3 satisfy ln B = Delta<ln L> - Delta<ln(P/pi)> within 0.01 rounding. Exact CMB Mirage integral gives s_mirage(Omega_m=0.3027) = -3.6592, and 1-parameter w_a=-3.66(1+w_0) recovers 89.4% of CPL Delta chi^2 on DR2+CMBcomp+Union3."
+    },
+    {
+      "category": "Structural identification & prior-volume reconciliation",
+      "id": "C7",
+      "location": "Eqs. (e_pade, e_prioreta) & Table 1 (t_results)",
+      "paper": "2512.20832",
+      "summary": "Breakpoint eta_0 = 3 in Eq. (e_prioreta) is proved identically equal to the Caldwell-Linder thawing upper envelope w_0' = 3(1+w_0). Occam-penalty gap of 3.72 nats explains why DESI+CMB+DESY5 gives Delta ln Z = 5.0 for thawing quintessence vs ln B = 4.88 for CPL despite CPL beating it by 3.60 nats in ln L_max."
+    },
+    {
+      "category": "Cross-check passed (clean baseline)",
+      "id": "C8",
+      "location": "Table 0 (tab:Y1data) vs dr1_mean/cov",
+      "paper": "2404.03002",
+      "summary": "All 7 DESI DR1 BAO tracers (12 observables, 5 correlations) agree with official CobayaSampler ALL_GCcomb files to every printed digit."
+    },
+    {
+      "category": "Exact Wilks cross-check",
+      "id": "C9",
+      "location": "Table 5 (tab:dchisq)",
+      "paper": "2503.14738",
+      "summary": "All 12 rows of Table 5 match exact 80-dps Wilks two-sided significance from chi^2_2 within max |diff| = 0.0408 sigma (rounding to 0.1 sigma)."
+    },
+    {
+      "category": "Symbolic proof & degenerate extension",
+      "id": "C10",
+      "location": "Eq. (eq:Csound on W)",
+      "paper": "astro-ph/0407107",
+      "summary": "Exact SymPy residual 0 for c_s^2 = (w+1)*rho / (2*X*rho_X); extended to p_X ~ c_m*(X-X_0)^m showing odd m crosses w=-1 with sign-flipping c_s^2 while even m forbids crossing."
+    }
+  ],
+  "latex_opened_count": 20,
+  "source_count": 22,
+  "sources": [
+    {
+      "authors": "Huterer & Turner (1998/1999)",
+      "id": "astro-ph/9808133",
+      "mode": "LaTeX source",
+      "role": "Foundational SN dark-energy probe & pivot"
+    },
+    {
+      "authors": "Chevallier & Polarski (2001)",
+      "id": "gr-qc/0009008",
+      "mode": "LaTeX source",
+      "role": "Original CPL parameterization"
+    },
+    {
+      "authors": "Linder (2003)",
+      "id": "astro-ph/0208512",
+      "mode": "LaTeX source",
+      "role": "CPL expansion-history parametrization"
+    },
+    {
+      "authors": "Vikman (2004)",
+      "id": "astro-ph/0407107",
+      "mode": "LaTeX source",
+      "role": "Single-field k-essence phantom-crossing no-go"
+    },
+    {
+      "authors": "Caldwell & Linder (2005)",
+      "id": "astro-ph/0505494",
+      "mode": "LaTeX source",
+      "role": "Thawing vs freezing phase-plane bounds"
+    },
+    {
+      "authors": "Albrecht et al. (DETF, 2006)",
+      "id": "astro-ph/0609591",
+      "mode": "PDF fetched",
+      "role": "DETF Figure of Merit anchor"
+    },
+    {
+      "authors": "Brout et al. (Pantheon+, 2022)",
+      "id": "2202.04077",
+      "mode": "LaTeX source",
+      "role": "Pantheon+ SN Ia catalog & covariance"
+    },
+    {
+      "authors": "Snowmass Cosmic Frontier (2022)",
+      "id": "2211.09978",
+      "mode": "LaTeX source",
+      "role": "Dark energy program context"
+    },
+    {
+      "authors": "Rubin et al. (Union3, 2023)",
+      "id": "2311.12098",
+      "mode": "LaTeX source",
+      "role": "Union3 UNITY1.5 22-bin SN likelihood"
+    },
+    {
+      "authors": "DES Collab. (DES-SN5YR, 2024)",
+      "id": "2401.02929",
+      "mode": "LaTeX source",
+      "role": "DES 5-year SN Ia sample"
+    },
+    {
+      "authors": "DESI Collab. (DR1 VI, 2024)",
+      "id": "2404.03002",
+      "mode": "LaTeX source",
+      "role": "DESI DR1 BAO Table 0 & cosmological fits"
+    },
+    {
+      "authors": "Cortes & Liddle (2024)",
+      "id": "2404.08056",
+      "mode": "LaTeX source",
+      "role": "Pivot & PhantomX coincidence"
+    },
+    {
+      "authors": "Shlivko & Steinhardt (2024)",
+      "id": "2405.03933",
+      "mode": "LaTeX source",
+      "role": "Thawing quintessence projection onto CPL"
+    },
+    {
+      "authors": "Efstathiou (2024)",
+      "id": "2408.07175",
+      "mode": "LaTeX source",
+      "role": "Low-z SN ~0.04 mag calibration systematic"
+    },
+    {
+      "authors": "DESI Collab. (DR2 II, 2025)",
+      "id": "2503.14738",
+      "mode": "LaTeX source",
+      "role": "DESI DR2 BAO, CMBcomp prior, Tables 3-5"
+    },
+    {
+      "authors": "Lodha et al. (DESI Ext. DE, 2025)",
+      "id": "2503.14743",
+      "mode": "LaTeX source",
+      "role": "Extended DE classes, Mirage, Bayes evidence"
+    },
+    {
+      "authors": "Elbers et al. (DESI nu, 2025)",
+      "id": "2503.14744",
+      "mode": "LaTeX source",
+      "role": "Neutrino-mass / w0-wa degeneracy context"
+    },
+    {
+      "authors": "Li et al. (TCC & DESI, 2025)",
+      "id": "2504.07791",
+      "mode": "LaTeX source",
+      "role": "Trans-Planckian Censorship Conjecture bounds"
+    },
+    {
+      "authors": "Popovic et al. (DES-Dovekie, 2025)",
+      "id": "2511.07517",
+      "mode": "LaTeX source",
+      "role": "Recalibrated DES SN sample, Tables 8-9"
+    },
+    {
+      "authors": "Shlivko (2025)",
+      "id": "2512.20832",
+      "mode": "LaTeX source",
+      "role": "Pad\u00e9-w thawing quintessence priors & evidence"
+    },
+    {
+      "authors": "DES Collab. (Y6 Combined, 2026)",
+      "id": "2605.27221",
+      "mode": "LaTeX source",
+      "role": "DES Y6 3x2pt+SN+BAO+DESI+CMB Table 1 & S1"
+    },
+    {
+      "authors": "PDG 2025 Dark Energy Review",
+      "id": "PDG-2025-DE",
+      "mode": "PDF fetched",
+      "role": "PDG 2025 review anchor"
+    }
+  ],
+  "theorem": "Theorem 6: Primary-source direct LaTeX audit catalog (20 arXiv e-prints + 2 PDFs; 10 verified catches)"
+}

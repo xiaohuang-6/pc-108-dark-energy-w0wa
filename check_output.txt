@@ -1,0 +1,5 @@
+PC-108 VERIFICATION PASSED
+TAMPER_TESTS_REJECTED=16/16
+PYC_COUNT=0
+LEAK_HITS=0
+SUMMARY_JSON={"claim_type": "partial_result", "desi_area": "31/2", "fd_err": "6.2689e-51", "leak_hits": 0, "lrg_dv_pct": 10.996, "mirage_rec": 0.8936, "nec_cases": 3, "problem": "PC-000108", "pyc_count": 0, "s_mirage": -3.6592, "spurious_cnt": 8, "t6_catches": 10, "t6_latex": 20, "t6_sources": 22, "tamper_tests_rejected": "16/16", "tcc_ces": 5, "tcc_log10_wa_min": -60.92001621, "thaw_ok": 3, "u3_dchi2": -13.766, "u3_fom": 96.11, "u3_sigma": 3.283, "u3_w0": -0.6867, "u3_wa": -0.997, "u3_zp": 0.3692, "u3_zx": 0.4584, "uni_arb_ub": "9.421e-86", "y6_area": "249111/20000"}

@@ -1,0 +1,337 @@
+{
+  "fisher_DR2_CMBcomp_Union3": {
+    "FoM_det": 96.11492822459283,
+    "FoM_wp_wa": 96.1149282245928,
+    "a_p": 0.730337885385604,
+    "actual_dchi2_to_LCDM": 13.765520197718676,
+    "corr_w0_wa": -0.9291894998039845,
+    "cov_w0wa": [
+      [
+        0.008169369141437647,
+        -0.02615635190364091
+      ],
+      [
+        -0.02615635190364091,
+        0.09699676182189422
+      ]
+    ],
+    "des_y6_supplement_zp_check": [
+      {
+        "dataset": "3x2pt",
+        "z_p": 0.3
+      },
+      {
+        "dataset": "SN+DES_BAO",
+        "z_p": 0.06
+      },
+      {
+        "dataset": "All_DES",
+        "z_p": 0.19
+      },
+      {
+        "dataset": "All_data",
+        "z_p": 0.32
+      },
+      {
+        "dataset": "SN+BAO",
+        "z_p": 0.15
+      },
+      {
+        "dataset": "CMB+DESI_BAO",
+        "z_p": 0.5
+      },
+      {
+        "dataset": "SN+BAO+CMB",
+        "z_p": 0.3
+      },
+      {
+        "dataset": "3x2pt+BAO+CMB",
+        "z_p": 0.53
+      }
+    ],
+    "fisher_max_eig": 359930097.4764293,
+    "fisher_min_eig": 9.601691216469865,
+    "fom_identity_rel_err": 2.957054638171365e-16,
+    "lnB_laplace_DR2_CMBcomp_Union3": 1.2928916399005983,
+    "mahalanobis_dchi2_to_LCDM": 12.021307694586845,
+    "mle_params": {
+      "h": 0.6592953498080847,
+      "w0": -0.6866595955541532,
+      "wa": -0.9969636072282344,
+      "wb": 0.0222687391208302,
+      "wbc": 0.14154957813338423
+    },
+    "occam_laplace_nats": 5.5898684589587395,
+    "sigma_w0": 0.09038456251726645,
+    "sigma_wa": 0.311443031422914,
+    "sigma_wp": 0.03340646608822247,
+    "w_p": -0.9555029100729151,
+    "z_p": 0.36922925677341767
+  },
+  "pade_thawing_to_cpl_projection": {
+    "cases": [
+      {
+        "eps0": 0.15,
+        "eta0": 1.0,
+        "l2_rms_residual": 0.00139847,
+        "spurious_phantom_at_highz": true,
+        "w0_cpl_proj": -0.89724702,
+        "w0_plus_wa_cpl": -1.03907777,
+        "w0_true": -0.9,
+        "w_true_at_a0p3": -0.99231499,
+        "wa_cpl_proj": -0.14183075
+      },
+      {
+        "eps0": 0.15,
+        "eta0": 3.0,
+        "l2_rms_residual": 0.00715131,
+        "spurious_phantom_at_highz": true,
+        "w0_cpl_proj": -0.91764,
+        "w0_plus_wa_cpl": -1.05174,
+        "w0_true": -0.9,
+        "w_true_at_a0p3": -0.9973,
+        "wa_cpl_proj": -0.1341
+      },
+      {
+        "eps0": 0.3,
+        "eta0": 2.0,
+        "l2_rms_residual": 0.00961393,
+        "spurious_phantom_at_highz": true,
+        "w0_cpl_proj": -0.81793795,
+        "w0_plus_wa_cpl": -1.09970467,
+        "w0_true": -0.8,
+        "w_true_at_a0p3": -0.99200789,
+        "wa_cpl_proj": -0.28176671
+      },
+      {
+        "eps0": 0.3,
+        "eta0": 3.0,
+        "l2_rms_residual": 0.01430263,
+        "spurious_phantom_at_highz": true,
+        "w0_cpl_proj": -0.83528,
+        "w0_plus_wa_cpl": -1.10348,
+        "w0_true": -0.8,
+        "w_true_at_a0p3": -0.9946,
+        "wa_cpl_proj": -0.2682
+      },
+      {
+        "eps0": 0.45,
+        "eta0": 3.0,
+        "l2_rms_residual": 0.02145394,
+        "spurious_phantom_at_highz": true,
+        "w0_cpl_proj": -0.75292,
+        "w0_plus_wa_cpl": -1.15522,
+        "w0_true": -0.7,
+        "w_true_at_a0p3": -0.9919,
+        "wa_cpl_proj": -0.4023
+      },
+      {
+        "eps0": 0.45,
+        "eta0": 5.0,
+        "l2_rms_residual": 0.02863994,
+        "spurious_phantom_at_highz": true,
+        "w0_cpl_proj": -0.78896866,
+        "w0_plus_wa_cpl": -1.15060092,
+        "w0_true": -0.7,
+        "w_true_at_a0p3": -0.99508694,
+        "wa_cpl_proj": -0.36163226
+      },
+      {
+        "eps0": 0.6,
+        "eta0": 3.0,
+        "l2_rms_residual": 0.02860526,
+        "spurious_phantom_at_highz": true,
+        "w0_cpl_proj": -0.67056,
+        "w0_plus_wa_cpl": -1.20696,
+        "w0_true": -0.6,
+        "w_true_at_a0p3": -0.9892,
+        "wa_cpl_proj": -0.5364
+      },
+      {
+        "eps0": 0.6,
+        "eta0": 6.0,
+        "l2_rms_residual": 0.04079588,
+        "spurious_phantom_at_highz": true,
+        "w0_cpl_proj": -0.73627423,
+        "w0_plus_wa_cpl": -1.19521906,
+        "w0_true": -0.6,
+        "w_true_at_a0p3": -0.9945261,
+        "wa_cpl_proj": -0.45894482
+      }
+    ],
+    "num_spurious_phantom": 8,
+    "window_a": [
+      0.3,
+      1.0
+    ]
+  },
+  "prior_volumes_and_bayes": {
+    "DESI_DR2_prior_box": {
+      "constraint": "w0 + wa < 0",
+      "eff_area_exact": "31/2",
+      "eff_area_float": 15.5,
+      "nonphantom_area_exact": "2",
+      "nonphantom_fraction_exact": "4/31",
+      "nonphantom_fraction_float": 0.12903226,
+      "quintomB_area_exact": "4",
+      "quintomB_fraction_exact": "8/31",
+      "quintomB_fraction_float": 0.25806452,
+      "rect_area_exact": "20",
+      "w0_range": "[-3, 1]",
+      "wa_range": "[-3, 2]"
+    },
+    "DES_Y6_prior_box": {
+      "constraint": "w0 + wa < 0",
+      "eff_area_exact": "249111/20000",
+      "eff_area_float": 12.45555,
+      "nonphantom_area_exact": "67/100",
+      "nonphantom_fraction_exact": "13400/249111",
+      "nonphantom_fraction_float": 0.05379128,
+      "quintomB_area_exact": "35711/20000",
+      "quintomB_fraction_exact": "35711/249111",
+      "quintomB_fraction_float": 0.14335377,
+      "rect_area_exact": "801/50",
+      "w0_range": "[-3, -0.33]",
+      "wa_range": "[-3, 3]"
+    },
+    "desi_2503_14743_tab3_bayes": [
+      {
+        "d_mean_lnL": 4.53,
+        "dataset": "DR2+CMB+Pantheon+",
+        "dchi2_MAP": -10.7,
+        "dlnL_MAP_from_dchi2": 5.35,
+        "identity_residual": -0.01,
+        "implied_FoM_Laplace": 1005.22,
+        "lnB_w0wa_L": -0.66,
+        "occam_from_MAP": 6.01,
+        "occam_w0wa": 5.18
+      },
+      {
+        "d_mean_lnL": 7.78,
+        "dataset": "DR2+CMB+Union3",
+        "dchi2_MAP": -17.4,
+        "dlnL_MAP_from_dchi2": 8.7,
+        "identity_residual": -0.0,
+        "implied_FoM_Laplace": 715.49,
+        "lnB_w0wa_L": 3.03,
+        "occam_from_MAP": 5.67,
+        "occam_w0wa": 4.75
+      },
+      {
+        "d_mean_lnL": 9.42,
+        "dataset": "DR2+CMB+DESY5",
+        "dchi2_MAP": -21.0,
+        "dlnL_MAP_from_dchi2": 10.5,
+        "identity_residual": 0.0,
+        "implied_FoM_Laplace": 680.59,
+        "lnB_w0wa_L": 4.88,
+        "occam_from_MAP": 5.62,
+        "occam_w0wa": 4.54
+      },
+      {
+        "d_mean_lnL": 3.34,
+        "dataset": "DR1+CMB+Pantheon+",
+        "dchi2_MAP": -7.8,
+        "identity_residual": -0.01,
+        "lnB_w0wa_L": -1.54,
+        "occam_w0wa": 4.87
+      },
+      {
+        "d_mean_lnL": 6.03,
+        "dataset": "DR1+CMB+Union3",
+        "dchi2_MAP": -12.8,
+        "identity_residual": 0.0,
+        "lnB_w0wa_L": 1.62,
+        "occam_w0wa": 4.41
+      },
+      {
+        "d_mean_lnL": 7.67,
+        "dataset": "DR1+CMB+DESY5",
+        "dchi2_MAP": -15.2,
+        "identity_residual": 0.0,
+        "lnB_w0wa_L": 2.35,
+        "occam_w0wa": 5.32
+      }
+    ],
+    "dlnL_gap_D5_CPL_minus_thawing_nats": 3.6,
+    "occam_gap_D5_CPL_minus_thawing_inf_nats": 3.72,
+    "shlivko_2512_20832_tab1_thawing": [
+      {
+        "dAIC": 3.8,
+        "dAIC_check_residual": 0.0,
+        "dBIC": 13.3,
+        "dataset": "DESI+CMB",
+        "dlnL_max": 0.1,
+        "dlnZ_inf": -0.7,
+        "dlnZ_uni": -0.7,
+        "implied_N_from_BIC_AIC": 854.1,
+        "occam_inf_from_MAP": 0.8,
+        "occam_uni_from_MAP": 0.8
+      },
+      {
+        "dAIC": 0.1,
+        "dAIC_check_residual": -0.1,
+        "dBIC": 11.7,
+        "dataset": "DESI+CMB+PP",
+        "dlnL_max": 1.9,
+        "dlnZ_inf": 0.5,
+        "dlnZ_uni": 0.8,
+        "implied_N_from_BIC_AIC": 2440.6,
+        "occam_inf_from_MAP": 1.4,
+        "occam_uni_from_MAP": 1.1
+      },
+      {
+        "dAIC": -3.2,
+        "dAIC_check_residual": 0.0,
+        "dBIC": 6.3,
+        "dataset": "DESI+CMB+U3",
+        "dlnL_max": 3.6,
+        "dlnZ_inf": 1.7,
+        "dlnZ_uni": 2.1,
+        "implied_N_from_BIC_AIC": 854.1,
+        "occam_inf_from_MAP": 1.9,
+        "occam_uni_from_MAP": 1.5
+      },
+      {
+        "dAIC": -9.9,
+        "dAIC_check_residual": -0.1,
+        "dBIC": 1.9,
+        "dataset": "DESI+CMB+D5*",
+        "dlnL_max": 6.9,
+        "dlnZ_inf": 5.0,
+        "dlnZ_uni": 5.5,
+        "implied_N_from_BIC_AIC": 2697.3,
+        "occam_inf_from_MAP": 1.9,
+        "occam_uni_from_MAP": 1.4
+      },
+      {
+        "dAIC": -3.1,
+        "dAIC_check_residual": -0.1,
+        "dBIC": 8.7,
+        "dataset": "DESI+CMB+DD",
+        "dlnL_max": 3.5,
+        "dlnZ_inf": 1.5,
+        "dlnZ_uni": 2.4,
+        "implied_N_from_BIC_AIC": 2697.3,
+        "occam_inf_from_MAP": 2.0,
+        "occam_uni_from_MAP": 1.1
+      }
+    ]
+  },
+  "symbolic_identities": {
+    "a_p_formula": "(c0a + caa)/caa",
+    "cov_wp_wa_residual": "0",
+    "quad_proj_bias_at_u_1": "-k*(L**2 - 6*L + 6)/12",
+    "quad_proj_bias_at_u_L": "L*k*(6 - 7*L)/12",
+    "quad_proj_dw0_cpl": "-L**2*k/12",
+    "quad_proj_dwa_cpl": "L*k/2",
+    "thawing_quad_always_phantom_for_L_lt_1": true,
+    "thawing_quad_w0_cpl": "5*d0/6 - 1",
+    "thawing_quad_w0_plus_wa_cpl": "(5*L*d0 - 6*L - 6*d0)/(6*L)",
+    "thawing_quad_wa_cpl": "-d0/L",
+    "var_wp_formula": "(c00*caa - c0a**2)/caa",
+    "var_wp_times_caa_minus_det_residual": "0",
+    "z_p_formula": "-c0a/(c0a + caa)"
+  },
+  "theorem": "Theorem 2: CPL pivot/Fisher geometry, exact rational prior volumes, Laplace-Bayes Occam gap, and PhantomX projection bias"
+}

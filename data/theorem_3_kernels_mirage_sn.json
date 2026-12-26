@@ -1,0 +1,140 @@
+{
+  "arb_mp80_kernels_and_mirage": {
+    "dlnDM_dw0": -0.1938850239,
+    "dlnDM_dwa": -0.0334231455,
+    "dlnDV_dw0": -0.2089128349,
+    "dlnDV_dwa": -0.0436158467,
+    "dlnE_dw0": 0.2389684569,
+    "dlnE_dwa": 0.064001249,
+    "dmu_dw0": -0.42101598,
+    "max_rel_fd_err_mp80": "6.2689e-51",
+    "mirage_slope_table": [
+      {
+        "a_mirage_crossing": 0.72308931,
+        "diff_from_minus_3p66": 0.048727,
+        "om": 0.28,
+        "s_mirage_fixed_om": -3.61127269,
+        "z_mirage_crossing": 0.38295503
+      },
+      {
+        "a_mirage_crossing": 0.72630029,
+        "diff_from_minus_3p66": 0.006361,
+        "om": 0.3,
+        "s_mirage_fixed_om": -3.65363921,
+        "z_mirage_crossing": 0.37684098
+      },
+      {
+        "a_mirage_crossing": 0.72671557,
+        "diff_from_minus_3p66": 0.000809,
+        "om": 0.3027,
+        "s_mirage_fixed_om": -3.65919127,
+        "z_mirage_crossing": 0.37605418
+      },
+      {
+        "a_mirage_crossing": 0.72855684,
+        "diff_from_minus_3p66": -0.024013,
+        "om": 0.315,
+        "s_mirage_fixed_om": -3.6840125,
+        "z_mirage_crossing": 0.37257651
+      },
+      {
+        "a_mirage_crossing": 0.73069712,
+        "diff_from_minus_3p66": -0.053291,
+        "om": 0.33,
+        "s_mirage_fixed_om": -3.7132911,
+        "z_mirage_crossing": 0.3685561
+      }
+    ],
+    "om_eval": 0.3027,
+    "z_eval": 0.934
+  },
+  "mirage_1param_fit_dr2_union3": {
+    "CPL_chi2": 29.5157684407373,
+    "CPL_dchi2": -13.765520197718676,
+    "LCDM_chi2": 43.281288638455976,
+    "mirage_m3p66": {
+      "chi2": 30.98016507708985,
+      "dchi2_vs_LCDM": -12.301123561366126,
+      "fraction_of_CPL_dchi2_recovered": 0.893619,
+      "slope": -3.66,
+      "w0": -0.7190422755021719,
+      "wa": -1.0283052716620509
+    },
+    "mirage_m3p98": {
+      "chi2": 32.90839302842029,
+      "dchi2_vs_LCDM": -10.372895610035684,
+      "fraction_of_CPL_dchi2_recovered": 0.753542,
+      "slope": -3.98,
+      "w0": -0.7671458822150452,
+      "wa": -0.9267593887841201
+    },
+    "published_2503_14743_tab2_mirage_recovery": {
+      "DESY5": {
+        "cpl_dchi2": -21.0,
+        "mirage_dchi2": -20.7,
+        "ratio": 0.985714
+      },
+      "PantheonPlus": {
+        "cpl_dchi2": -10.7,
+        "mirage_dchi2": -10.5,
+        "ratio": 0.981308
+      },
+      "Union3": {
+        "cpl_dchi2": -17.4,
+        "mirage_dchi2": -16.2,
+        "ratio": 0.931034
+      }
+    }
+  },
+  "schur_sn_step_offset_union3": {
+    "dh_ddm_per_mag": -0.268768,
+    "dw0_ddm_per_mag": 3.180771,
+    "dwa_ddm_per_mag": -9.401784,
+    "exact_refits": [
+      {
+        "dchi2": -5.8288,
+        "dm_mag": -0.04,
+        "sigma_2dof": 1.9249,
+        "w0": -0.810338,
+        "wa": -0.638083,
+        "z_cross": 0.422955
+      },
+      {
+        "dchi2": -13.76552,
+        "dm_mag": 0.0,
+        "sigma_2dof": 3.2835,
+        "w0": -0.68666,
+        "wa": -0.996964,
+        "z_cross": 0.458353
+      },
+      {
+        "dchi2": -25.805649,
+        "dm_mag": 0.04,
+        "sigma_2dof": 4.7089,
+        "w0": -0.555104,
+        "wa": -1.393311,
+        "z_cross": 0.469095
+      }
+    ],
+    "n_bins_shifted": 2,
+    "predicted_shift_at_0p04mag": {
+      "dw0": 0.127231,
+      "dwa": -0.376071
+    },
+    "z_step": 0.1
+  },
+  "symbolic_kernels": {
+    "dlnDV_coeffs": {
+      "dlnDH": "1/3",
+      "dlnDM": "2/3",
+      "dlnE": "-1/3"
+    },
+    "dlnE_dlnf": "-f*(Omega_m - 1)/(2*Omega_m*(z + 1)**3 - 2*f*(Omega_m - 1))",
+    "dlnf_dw0_cpl": "3*log(z + 1)",
+    "dlnf_dwa_cpl": "3*(-z + (z + 1)*log(z + 1))/(z + 1)",
+    "dmu_dlnDM": "5/log(10)",
+    "kernel_w0_integral_residual": "0",
+    "kernel_wa_integral_residual": "0"
+  },
+  "theorem": "Theorem 3: Frechet distance-integral kernels, exact CMB Mirage slope, and Schur-complement SN step-offset sensitivity"
+}

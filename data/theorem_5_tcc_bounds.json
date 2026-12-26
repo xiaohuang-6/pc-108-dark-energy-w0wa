@@ -1,0 +1,168 @@
+{
+  "symbolic_density_evolution": {
+    "BA_extrema": [
+      {
+        "a_ext": "1 - sqrt(2)/2",
+        "g_ext": "1/2 + sqrt(2)/2",
+        "g_float": 1.2071067812
+      },
+      {
+        "a_ext": "sqrt(2)/2 + 1",
+        "g_ext": "1/2 - sqrt(2)/2",
+        "g_float": -0.2071067812
+      }
+    ],
+    "parametrizations": {
+      "BA": {
+        "ln_f_of_a": "3*wa*log((a**2 + (1 - a)**2)/a**2)/2 + (-3*w0 - 3)*log(a)",
+        "lnf_at_1": "0",
+        "ode_residual": "0",
+        "w_of_a": "w0 + wa*(1 - a)/(a**2 + (1 - a)**2)"
+      },
+      "CPL": {
+        "ln_f_of_a": "3*wa*(a - 1) + (-3*w0 - 3*wa - 3)*log(a)",
+        "lnf_at_1": "0",
+        "ode_residual": "0",
+        "w_of_a": "w0 + wa*(1 - a)"
+      },
+      "EXP": {
+        "ln_f_of_a": "-3*E*wa*(Ei(-a) - Ei(-1)) + (-3*w0 + 3*wa - 3)*log(a)",
+        "lnf_at_1": "0",
+        "ode_residual": "0",
+        "w_of_a": "w0 + wa*exp(1 - a) - wa"
+      },
+      "JBP": {
+        "ln_f_of_a": "-3*wa*(-a**2/2 + a - 1/2) + (-3*w0 - 3)*log(a)",
+        "lnf_at_1": "0",
+        "ode_residual": "0",
+        "w_of_a": "a*wa*(1 - a) + w0"
+      },
+      "LOG": {
+        "ln_f_of_a": "3*wa*log(a)**2/2 + (-3*w0 - 3)*log(a)",
+        "lnf_at_1": "0",
+        "ode_residual": "0",
+        "w_of_a": "w0 - wa*log(a)"
+      }
+    }
+  },
+  "tcc_bounds_and_counterexamples": {
+    "CPL_DES_Y6_w0_abs_wa_min_str": "4.335158399e-84",
+    "CPL_DES_Y6_w0_log10_abs_wa_min": -83.36299503,
+    "CPL_w0_minus1_abs_wa_min_str": "1.202219562e-61",
+    "CPL_w0_minus1_asymp_rel_err_mp80": "2.5403e-59",
+    "CPL_w0_minus1_log10_abs_wa_min": -60.92001621,
+    "N_tcc_efolds": 138.68179908,
+    "N_tcc_log10_MPl_over_H0": 60.22874,
+    "counterexamples_2504_07791_tab1": [
+      {
+        "a_cross": 1.4,
+        "crosses_in_past_a_in_0_1": false,
+        "defect": "Omits w_0 > -1; crosses w=-1 only in the future (a_x = 1.4 > 1).",
+        "id": "CE-A",
+        "model": "CPL",
+        "params": {
+          "w0": -1.2,
+          "wa": -0.5
+        },
+        "satisfies_2504_07791_tab1_cond": true,
+        "w_at_a0": -1.7,
+        "w_at_a1": -1.2
+      },
+      {
+        "crosses_in_past_a_in_0_1": false,
+        "defect": "Tests w(infty)=w_0-w_a > -1 instead of w(1)=w_0 > -1; pure phantom for all past a <= 1.",
+        "id": "CE-B",
+        "model": "EXP",
+        "params": {
+          "w0": -1.1,
+          "wa": -0.5
+        },
+        "satisfies_2504_07791_tab1_cond": true,
+        "w_at_a0": -1.959141,
+        "w_at_a1": -1.1,
+        "w_at_ainf": -0.6
+      },
+      {
+        "crosses_in_past_a_in_0_1": false,
+        "defect": "Omits w_0 > -1; max_{a in [0,1]} w(a) = -1.05 < -1 (no crossing in past history).",
+        "id": "CE-C",
+        "model": "JBP",
+        "params": {
+          "w0": -1.05,
+          "wa": -0.5
+        },
+        "satisfies_2504_07791_tab1_cond": true,
+        "w_at_a0": -1.05,
+        "w_at_a0p5": -1.175,
+        "w_at_a1": -1.05
+      },
+      {
+        "asymptotic_w_gt_minus_1_3": true,
+        "defect": "Table 1 omits the trivial constant-w boundary w_a = 0, w_0 > -1/3 for asymptotic t->infty TCC.",
+        "id": "CE-D",
+        "model": "CPL/LOG/JBP",
+        "params": {
+          "w0": 0.0,
+          "wa": 0.0
+        },
+        "satisfies_2504_07791_tab1_cond": false
+      },
+      {
+        "N_tcc_bound": 138.681799,
+        "defect": "Table 1 only checks asymptotic t->infty acceleration; fails integrated finite-time TCC bound |w_a| > |w_a|_TCC^min.",
+        "id": "CE-E",
+        "max_ln_aE": 159.589234,
+        "model": "CPL",
+        "params": {
+          "w0": -1.0,
+          "wa": -1e-70
+        },
+        "satisfies_2504_07791_tab1_cond": true,
+        "violates_integrated_TCC": true
+      }
+    ],
+    "observational_fits_vs_tcc": [
+      {
+        "a_end_accel": 1.77248677,
+        "dataset": "DES_Y6_all",
+        "future_efolds": 0.57238352,
+        "margin_below_N_tcc": 138.564601,
+        "max_ln_aE": 0.11719798,
+        "satisfies_tcc": true,
+        "w0": -0.82,
+        "wa": -0.63
+      },
+      {
+        "a_end_accel": 1.30611621,
+        "dataset": "DR2_tab4_Union3",
+        "future_efolds": 0.26705801,
+        "margin_below_N_tcc": 138.666857,
+        "max_ln_aE": 0.01494247,
+        "satisfies_tcc": true,
+        "w0": -0.667,
+        "wa": -1.09
+      },
+      {
+        "a_end_accel": 1.48682171,
+        "dataset": "DR2_tab4_DESY5",
+        "future_efolds": 0.39664076,
+        "margin_below_N_tcc": 138.630658,
+        "max_ln_aE": 0.05114138,
+        "satisfies_tcc": true,
+        "w0": -0.752,
+        "wa": -0.86
+      },
+      {
+        "a_end_accel": 1.81397849,
+        "dataset": "DR2_tab4_PantheonPlus",
+        "future_efolds": 0.5955225,
+        "margin_below_N_tcc": 138.549817,
+        "max_ln_aE": 0.13198178,
+        "satisfies_tcc": true,
+        "w0": -0.838,
+        "wa": -0.62
+      }
+    ]
+  },
+  "theorem": "Theorem 5: Exact integrated TCC bounds for CPL/BA/EXP/LOG/JBP and 5 counterexamples to arXiv:2504.07791 Table 1"
+}
