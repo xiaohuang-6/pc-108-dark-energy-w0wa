@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Master deterministic verifier and 16-case adversarial tamper suite for PC-108."""
+"""Master deterministic verifier and 18-case adversarial tamper suite for PC-108."""
 from __future__ import annotations
 
 if not __debug__:
@@ -170,16 +170,24 @@ def verify_t2(t2: dict) -> dict:
     y6_eff = t2mod.clip_halfplane_exact(y6_rect, F(1), F(1), F(0))
     assert str(t2mod.polygon_area_exact(y6_eff)) == pv["DES_Y6_prior_box"]["eff_area_exact"]
 
-    # Bayes evidence identities
+    # Within-paper Bayes/AIC consistency checks; cross-paper reconciliation withdrawn in rev. 2
+    assert "occam_gap_D5_CPL_minus_thawing_inf_nats" not in pv, "Withdrawn cross-paper Occam gap key must be absent"
+    assert "dlnL_gap_D5_CPL_minus_thawing_nats" not in pv, "Withdrawn cross-paper dlnL gap key must be absent"
+    assert pv["cross_paper_bayes_reconciliation_status"] == "withdrawn_in_revision_2"
+    assert "CamSpec" in pv["desi_2503_14743_cmb_likelihood"]
+    assert "P-ACT" in pv["shlivko_2512_20832_cmb_likelihood"]
     for r in pv["desi_2503_14743_tab3_bayes"]:
         assert abs(r["lnB_w0wa_L"] - (r["d_mean_lnL"] - r["occam_w0wa"])) <= 0.02
+        assert r["lnB_err"] == 0.44
     for r in pv["shlivko_2512_20832_tab1_thawing"]:
         assert abs(r["dAIC"] - (4.0 - 2.0 * r["dlnL_max"])) <= 0.15
+        assert r["dlnZ_err"] == 0.4
 
-    # Fisher identity
+    # Fisher identity + V_eff = 31/2 consistency
     fm = t2["fisher_DR2_CMBcomp_Union3"]
     assert fm["fisher_min_eig"] > 0
     assert abs(fm["FoM_det"] - fm["FoM_wp_wa"]) / fm["FoM_det"] < 1e-12
+    assert abs(fm["occam_laplace_nats"] - (-math.log(2.0 * math.pi / (15.5 * fm["FoM_det"])))) < 1e-10
 
     # Spurious phantom crossing from pure non-phantom Padé-w thawing quintessence
     pp = t2["pade_thawing_to_cpl_projection"]
@@ -205,16 +213,31 @@ def verify_t3(t3: dict) -> dict:
     mf = t3["mirage_1param_fit_dr2_union3"]
     assert mf["mirage_m3p66"]["fraction_of_CPL_dchi2_recovered"] > 0.85
     sc = t3["schur_sn_step_offset_union3"]
+    assert sc["test_type"] == "hypothetical_cut_dependent_sensitivity_test"
     # Verify linear Schur prediction agrees in sign with finite refit at +0.04 vs 0.00
     r_map = {r["dm_mag"]: r for r in sc["exact_refits"]}
     dw0_act = r_map[0.04]["w0"] - r_map[0.0]["w0"]
     dw0_pred = sc["predicted_shift_at_0p04mag"]["dw0"]
     assert abs(dw0_pred) > 1e-6 and dw0_act * dw0_pred > 0
+    # Verify cut dependence (z=0.05 only vs z<=0.10) and measured Union3.1 reference (arXiv:2601.19424)
+    c05 = sc["cut_z_le_0p05"]
+    c10 = sc["cut_z_le_0p10"]
+    assert c05["n_bins_shifted"] == 1 and c10["n_bins_shifted"] == 2
+    s05_m = {r["dm_mag"]: r for r in c05["exact_refits"]}[-0.04]["sigma_2dof"]
+    s10_m = {r["dm_mag"]: r for r in c10["exact_refits"]}[-0.04]["sigma_2dof"]
+    assert s05_m > s10_m + 0.4, f"Expected cut dependence s05={s05_m} > s10={s10_m}"
+    u31 = sc["measured_union3p1_2601_19424"]
+    assert u31["DESI_DR2_Planck_Union3_orig"]["sigma"] == 3.8
+    assert u31["DESI_DR2_Planck_Union3p1"]["sigma"] == 3.4
+    assert u31["DESI_DR2_Planck_Union3p1"]["dchi2"] == -14.4
     s_3027 = [r["s_mirage_fixed_om"] for r in ak["mirage_slope_table"] if r["om"] == 0.3027][0]
     return {
         "fd_err": ak["max_rel_fd_err_mp80"],
         "s_mirage": round(s_3027, 4),
         "mirage_rec": round(mf["mirage_m3p66"]["fraction_of_CPL_dchi2_recovered"], 4),
+        "u3_z005_m0p04_sigma": round(s05_m, 4),
+        "u3_z010_m0p04_sigma": round(s10_m, 4),
+        "u31_sigma": u31["DESI_DR2_Planck_Union3p1"]["sigma"],
     }
 
 
@@ -343,8 +366,10 @@ def run_tamper_suite(bundle: dict) -> int:
         ("T4_flip_eta3", lambda b: b["t4"]["pade_and_coupled_identities"].update({"shlivko_eta0_eq_3_equals_caldwell_linder_upper_envelope": False})),
         ("T5_bad_cpl_ode", lambda b: b["t5"]["symbolic_density_evolution"]["parametrizations"]["CPL"].update({"ode_residual": "1"})),
         ("T5_bad_eq16_wa", lambda b: b["t5"]["tcc_bounds"]["thresholds"][1].update({"CPL_w0_minus1_log10_abs_wa_min": -60.92})),
+        ("T2_reinsert_cross_paper_gap", lambda b: b["t2"]["prior_volumes_and_bayes"].update({"occam_gap_D5_CPL_minus_thawing_inf_nats": 3.72})),
+        ("T3_corrupt_union3p1_sigma", lambda b: b["t3"]["schur_sn_step_offset_union3"]["measured_union3p1_2601_19424"]["DESI_DR2_Planck_Union3p1"].update({"sigma": 1.92})),
     ]
-    assert len(mutations) == 16
+    assert len(mutations) == 18
     rejected = 0
     for name, fn in mutations:
         mut = copy.deepcopy(bundle)
@@ -379,6 +404,10 @@ def hygiene_checks() -> tuple[int, int]:
                 stripped = re.sub(r"`[^`]*`", "", stripped)
                 assert len(re.findall(r"\$\$", stripped)) % 2 == 0, f"Unbalanced $$ in {rel}"
                 assert len(re.findall(r"(?<!\\)\$", stripped.replace("$$", ""))) % 2 == 0, f"Unbalanced $ in {rel}"
+            if p.name == "proof.md":
+                assert "do not yet establish physical NEC-violating or definitively time-varying dark energy" not in txt, "Withdrawn rev-2 overclaim still present in proof.md"
+                assert "exact reconciliation is the" not in txt, "Withdrawn rev-2 cross-paper reconciliation still present in proof.md"
+                assert "reconciles `Δln Z = 5.0` vs. `4.88`" not in txt, "Withdrawn rev-2 C7 claim still present in proof.md"
     assert pyc_count == 0, f"PYC_COUNT={pyc_count}"
     assert leak_hits == 0, f"LEAK_HITS={leak_hits}"
     return pyc_count, leak_hits
@@ -392,13 +421,13 @@ def main():
     summary = {
         "problem": "PC-000108",
         "claim_type": "partial_result",
-        "tamper_tests_rejected": f"{rejected}/16",
+        "tamper_tests_rejected": f"{rejected}/18",
         "pyc_count": pyc_count,
         "leak_hits": leak_hits,
         **metrics,
     }
     print("PC-108 VERIFICATION PASSED")
-    print(f"TAMPER_TESTS_REJECTED={rejected}/16")
+    print(f"TAMPER_TESTS_REJECTED={rejected}/18")
     print(f"PYC_COUNT={pyc_count}")
     print(f"LEAK_HITS={leak_hits}")
     print("SUMMARY_JSON=" + json.dumps(summary, sort_keys=True))

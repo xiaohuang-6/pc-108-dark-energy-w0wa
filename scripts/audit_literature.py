@@ -99,12 +99,13 @@ def main():
             ),
         },
         {
-            "id": "C7", "paper": "2512.20832", "location": "Eqs. (e_pade, e_prioreta) & Table 1 (t_results)",
-            "category": "Structural identification & prior-volume reconciliation",
+            "id": "C7", "paper": "2512.20832", "location": "Eqs. (e_pade, e_prioreta), Sec. II.A & Table 1 (t_results)",
+            "category": "Structural identification (cross-paper Bayes reconciliation withdrawn in rev. 2)",
             "summary": (
-                f"Breakpoint eta_0 = 3 in Eq. (e_prioreta) is proved identically equal to the Caldwell-Linder thawing upper envelope w_0' = 3(1+w_0). "
-                f"Occam-penalty gap of {t2['prior_volumes_and_bayes']['occam_gap_D5_CPL_minus_thawing_inf_nats']:.2f} nats explains why DESI+CMB+DESY5 gives "
-                f"Delta ln Z = 5.0 for thawing quintessence vs ln B = 4.88 for CPL despite CPL beating it by {t2['prior_volumes_and_bayes']['dlnL_gap_D5_CPL_minus_thawing_nats']:.2f} nats in ln L_max."
+                "Breakpoint eta_0 = 3 in Eq. (e_prioreta) is proved identically equal to the Caldwell-Linder thawing upper envelope w_0' = 3(1+w_0). "
+                "The revision-0/1 cross-paper 3.60-nat dlnL_max and 3.72-nat Occam-penalty reconciliation between arXiv:2503.14743 Table 3 "
+                "(Planck PR4 CamSpec: ln B = 4.88 +- 0.44, dlnL_MAP = 10.5) and arXiv:2512.20832 Table 1 (P-ACT: Delta ln Z = 5.0 +- 0.4, dlnL_max = 6.9) "
+                "was withdrawn in revision 2 because the two analyses use different CMB likelihoods and 5.0 vs 4.88 lies within the quoted uncertainties."
             ),
         },
         {
@@ -143,6 +144,15 @@ def main():
         }
     ]
 
+    supplemental_references = [
+        {
+            "id": "2601.19424",
+            "authors": "Hoyt et al. (Union3.1, 2026)",
+            "mode": "LaTeX source",
+            "role": "Measured Union3.1 LSTP host-mass correction (3.8 -> 3.4 sigma; Pantheon+ 2.8 -> 3.2 sigma; DES-SN-Dovekie 4.2 -> 3.4 sigma)",
+        }
+    ]
+
     out = {
         "theorem": "Theorem 6: Primary-source direct LaTeX audit catalog (20 arXiv e-prints + 2 PDFs; 9 verified catches, 1 withdrawn)",
         "source_count": len(sources),
@@ -152,6 +162,7 @@ def main():
         "catches": catches,
         "withdrawn_count": len(withdrawn_entries),
         "withdrawn_entries": withdrawn_entries,
+        "supplemental_references": supplemental_references,
     }
     OUT.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     print(f"Wrote {OUT} ({OUT.stat().st_size} bytes)")

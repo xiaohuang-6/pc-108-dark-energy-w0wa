@@ -37,11 +37,11 @@
       "summary": "All 6 rows of Table 3 satisfy ln B = Delta<ln L> - Delta<ln(P/pi)> within 0.01 rounding. Exact CMB Mirage integral gives s_mirage(Omega_m=0.3027) = -3.6592, and 1-parameter w_a=-3.66(1+w_0) recovers 89.4% of CPL Delta chi^2 on DR2+CMBcomp+Union3."
     },
     {
-      "category": "Structural identification & prior-volume reconciliation",
+      "category": "Structural identification (cross-paper Bayes reconciliation withdrawn in rev. 2)",
       "id": "C7",
-      "location": "Eqs. (e_pade, e_prioreta) & Table 1 (t_results)",
+      "location": "Eqs. (e_pade, e_prioreta), Sec. II.A & Table 1 (t_results)",
       "paper": "2512.20832",
-      "summary": "Breakpoint eta_0 = 3 in Eq. (e_prioreta) is proved identically equal to the Caldwell-Linder thawing upper envelope w_0' = 3(1+w_0). Occam-penalty gap of 3.72 nats explains why DESI+CMB+DESY5 gives Delta ln Z = 5.0 for thawing quintessence vs ln B = 4.88 for CPL despite CPL beating it by 3.60 nats in ln L_max."
+      "summary": "Breakpoint eta_0 = 3 in Eq. (e_prioreta) is proved identically equal to the Caldwell-Linder thawing upper envelope w_0' = 3(1+w_0). The revision-0/1 cross-paper 3.60-nat dlnL_max and 3.72-nat Occam-penalty reconciliation between arXiv:2503.14743 Table 3 (Planck PR4 CamSpec: ln B = 4.88 +- 0.44, dlnL_MAP = 10.5) and arXiv:2512.20832 Table 1 (P-ACT: Delta ln Z = 5.0 +- 0.4, dlnL_max = 6.9) was withdrawn in revision 2 because the two analyses use different CMB likelihoods and 5.0 vs 4.88 lies within the quoted uncertainties."
     },
     {
       "category": "Cross-check passed (clean baseline)",
@@ -199,6 +199,14 @@
       "id": "PDG-2025-DE",
       "mode": "PDF fetched",
       "role": "PDG 2025 review anchor"
+    }
+  ],
+  "supplemental_references": [
+    {
+      "authors": "Hoyt et al. (Union3.1, 2026)",
+      "id": "2601.19424",
+      "mode": "LaTeX source",
+      "role": "Measured Union3.1 LSTP host-mass correction (3.8 -> 3.4 sigma; Pantheon+ 2.8 -> 3.2 sigma; DES-SN-Dovekie 4.2 -> 3.4 sigma)"
     }
   ],
   "theorem": "Theorem 6: Primary-source direct LaTeX audit catalog (20 arXiv e-prints + 2 PDFs; 9 verified catches, 1 withdrawn)",

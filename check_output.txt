@@ -1,5 +1,5 @@
 PC-108 VERIFICATION PASSED
-TAMPER_TESTS_REJECTED=16/16
+TAMPER_TESTS_REJECTED=18/18
 PYC_COUNT=0
 LEAK_HITS=0
-SUMMARY_JSON={"claim_type": "partial_result", "desi_area": "31/2", "fd_err": "6.2689e-51", "leak_hits": 0, "lrg_dv_pct": 10.996, "mirage_rec": 0.8936, "nec_cases": 3, "problem": "PC-000108", "pyc_count": 0, "s_mirage": -3.6592, "spurious_cnt": 8, "t6_catches": 9, "t6_latex": 20, "t6_sources": 22, "t6_withdrawn": 1, "tamper_tests_rejected": "16/16", "tcc_log10_wa_min_eq14_lit": -51.24315382, "tcc_log10_wa_min_eq16_lit": -32.39477331, "tcc_log10_wa_min_today_weak": -60.92001621, "thaw_ok": 3, "u3_dchi2": -13.766, "u3_fom": 96.11, "u3_sigma": 3.283, "u3_w0": -0.6867, "u3_wa": -0.997, "u3_zp": 0.3692, "u3_zx": 0.4584, "uni_arb_ub": "9.421e-86", "y6_area": "249111/20000"}
+SUMMARY_JSON={"claim_type": "partial_result", "desi_area": "31/2", "fd_err": "6.2689e-51", "leak_hits": 0, "lrg_dv_pct": 10.996, "mirage_rec": 0.8936, "nec_cases": 3, "problem": "PC-000108", "pyc_count": 0, "s_mirage": -3.6592, "spurious_cnt": 8, "t6_catches": 9, "t6_latex": 20, "t6_sources": 22, "t6_withdrawn": 1, "tamper_tests_rejected": "18/18", "tcc_log10_wa_min_eq14_lit": -51.24315382, "tcc_log10_wa_min_eq16_lit": -32.39477331, "tcc_log10_wa_min_today_weak": -60.92001621, "thaw_ok": 3, "u31_sigma": 3.4, "u3_dchi2": -13.766, "u3_fom": 96.11, "u3_sigma": 3.283, "u3_w0": -0.6867, "u3_wa": -0.997, "u3_z005_m0p04_sigma": 2.636, "u3_z010_m0p04_sigma": 1.9249, "u3_zp": 0.3692, "u3_zx": 0.4584, "uni_arb_ub": "9.421e-86", "y6_area": "249111/20000"}

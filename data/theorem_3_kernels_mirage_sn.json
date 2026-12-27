@@ -87,6 +87,87 @@
     }
   },
   "schur_sn_step_offset_union3": {
+    "cut_z_le_0p05": {
+      "dh_ddm_per_mag": -0.119349,
+      "dw0_ddm_per_mag": 1.474359,
+      "dwa_ddm_per_mag": -4.474727,
+      "exact_refits": [
+        {
+          "dchi2": -9.561795,
+          "dm_mag": -0.04,
+          "sigma_2dof": 2.636,
+          "w0": -0.744844,
+          "wa": -0.822005,
+          "z_cross": 0.45013
+        },
+        {
+          "dchi2": -13.76552,
+          "dm_mag": 0.0,
+          "sigma_2dof": 3.2835,
+          "w0": -0.68666,
+          "wa": -0.996964,
+          "z_cross": 0.458353
+        },
+        {
+          "dchi2": -18.834594,
+          "dm_mag": 0.04,
+          "sigma_2dof": 3.9405,
+          "w0": -0.626613,
+          "wa": -1.181009,
+          "z_cross": 0.462329
+        }
+      ],
+      "n_bins_shifted": 1,
+      "predicted_shift_at_0p04mag": {
+        "dw0": 0.058974,
+        "dwa": -0.178989
+      },
+      "shifted_redshifts": [
+        0.05
+      ],
+      "z_step": 0.05
+    },
+    "cut_z_le_0p10": {
+      "dh_ddm_per_mag": -0.268768,
+      "dw0_ddm_per_mag": 3.180771,
+      "dwa_ddm_per_mag": -9.401784,
+      "exact_refits": [
+        {
+          "dchi2": -5.8288,
+          "dm_mag": -0.04,
+          "sigma_2dof": 1.9249,
+          "w0": -0.810338,
+          "wa": -0.638083,
+          "z_cross": 0.422955
+        },
+        {
+          "dchi2": -13.76552,
+          "dm_mag": 0.0,
+          "sigma_2dof": 3.2835,
+          "w0": -0.68666,
+          "wa": -0.996964,
+          "z_cross": 0.458353
+        },
+        {
+          "dchi2": -25.805649,
+          "dm_mag": 0.04,
+          "sigma_2dof": 4.7089,
+          "w0": -0.555104,
+          "wa": -1.393311,
+          "z_cross": 0.469095
+        }
+      ],
+      "n_bins_shifted": 2,
+      "predicted_shift_at_0p04mag": {
+        "dw0": 0.127231,
+        "dwa": -0.376071
+      },
+      "shifted_redshifts": [
+        0.05,
+        0.1
+      ],
+      "z_step": 0.1
+    },
     "dh_ddm_per_mag": -0.268768,
     "dw0_ddm_per_mag": 3.180771,
     "dwa_ddm_per_mag": -9.401784,
@@ -116,11 +197,61 @@
         "z_cross": 0.469095
       }
     ],
+    "measured_union3p1_2601_19424": {
+      "DESI_DR2_Planck_DES_Dovekie_DESI_assump": {
+        "dchi2": -14.3,
+        "om_sn_only": 0.33,
+        "sigma": 3.4,
+        "w0": -0.806,
+        "wa": -0.73
+      },
+      "DESI_DR2_Planck_DES_SN5YR_orig": {
+        "dchi2": -21.0,
+        "om_sn_only": 0.352,
+        "sigma": 4.2,
+        "w0": -0.752,
+        "wa": -0.86
+      },
+      "DESI_DR2_Planck_PantheonPlus_corr": {
+        "dchi2": -13.2,
+        "om_sn_only": 0.342,
+        "sigma": 3.2,
+        "w0": -0.813,
+        "wa": -0.68
+      },
+      "DESI_DR2_Planck_PantheonPlus_orig": {
+        "dchi2": -10.7,
+        "om_sn_only": 0.332,
+        "sigma": 2.8,
+        "w0": -0.838,
+        "wa": -0.62
+      },
+      "DESI_DR2_Planck_Union3_orig": {
+        "dchi2": -17.4,
+        "om_sn_only": 0.356,
+        "sigma": 3.8,
+        "w0": -0.667,
+        "wa": -1.09
+      },
+      "DESI_DR2_Planck_Union3p1": {
+        "dchi2": -14.4,
+        "om_sn_only": 0.344,
+        "sigma": 3.4,
+        "w0": -0.719,
+        "wa": -0.95
+      },
+      "lowz_discrepancy_union3_vs_pantheon_mag": {
+        "after": "0.01",
+        "before": ">0.03"
+      },
+      "source": "arXiv:2601.19424 (Hoyt et al. 2026, Union3.1 LSTP host masses)"
+    },
     "n_bins_shifted": 2,
     "predicted_shift_at_0p04mag": {
       "dw0": 0.127231,
       "dwa": -0.376071
     },
+    "test_type": "hypothetical_cut_dependent_sensitivity_test",
     "z_step": 0.1
   },
   "symbolic_kernels": {

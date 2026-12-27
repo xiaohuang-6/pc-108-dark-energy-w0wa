@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Theorem 2: Exact analytic CPL pivot & Fisher geometry, exact rational prior-volume
-areas, Laplace-Bayes-factor comparison (arXiv:2503.14743 Table 3 vs arXiv:2512.20832
-Table 1), and exact PhantomX / thawing-quintessence linear-projection bias theorem.
+areas, within-paper Bayes-factor/AIC tables (arXiv:2503.14743 Table 3 and
+arXiv:2512.20832 Table 1; cross-paper reconciliation withdrawn in rev. 2 because
+CMB likelihoods differ), and exact PhantomX / thawing-quintessence projection bias.
 """
 from __future__ import annotations
 
@@ -140,30 +141,33 @@ def prior_volume_exact():
     y6_qb = clip_halfplane_exact(y6_qb, F(1), F(1), F(-1))
     y6_area_qb = polygon_area_exact(y6_qb)
 
-    # Note: DESI DR2 Table 4 + DESI Extended Table 3 (2503.14743) Bayesian evidence comparison
+    # Within-paper check 1: DESI Extended Table 3 (arXiv:2503.14743, main.tex l. 241, 727-735)
+    # Uses Planck PR4 CamSpec high-l TTTEEE + Planck 2018 low-l TT/EE + PR4/ACT DR6 lensing.
     desi_bayes = [
-        {"dataset": "DR2+CMB+Pantheon+", "lnB_w0wa_L": -0.66, "d_mean_lnL": 4.53, "occam_w0wa": 5.18, "dchi2_MAP": -10.7},
-        {"dataset": "DR2+CMB+Union3",    "lnB_w0wa_L":  3.03, "d_mean_lnL": 7.78, "occam_w0wa": 4.75, "dchi2_MAP": -17.4},
-        {"dataset": "DR2+CMB+DESY5",     "lnB_w0wa_L":  4.88, "d_mean_lnL": 9.42, "occam_w0wa": 4.54, "dchi2_MAP": -21.0},
-        {"dataset": "DR1+CMB+Pantheon+", "lnB_w0wa_L": -1.54, "d_mean_lnL": 3.34, "occam_w0wa": 4.87, "dchi2_MAP": -7.8},
-        {"dataset": "DR1+CMB+Union3",    "lnB_w0wa_L":  1.62, "d_mean_lnL": 6.03, "occam_w0wa": 4.41, "dchi2_MAP": -12.8},
-        {"dataset": "DR1+CMB+DESY5",     "lnB_w0wa_L":  2.35, "d_mean_lnL": 7.67, "occam_w0wa": 5.32, "dchi2_MAP": -15.2},
+        {"dataset": "DR2+CMB+Pantheon+", "lnB_w0wa_L": -0.66, "lnB_err": 0.44, "d_mean_lnL": 4.53, "d_mean_lnL_err": 0.17, "occam_w0wa": 5.18, "occam_err": 0.43, "dchi2_MAP": -10.7},
+        {"dataset": "DR2+CMB+Union3",    "lnB_w0wa_L":  3.03, "lnB_err": 0.44, "d_mean_lnL": 7.78, "d_mean_lnL_err": 0.16, "occam_w0wa": 4.75, "occam_err": 0.43, "dchi2_MAP": -17.4},
+        {"dataset": "DR2+CMB+DESY5",     "lnB_w0wa_L":  4.88, "lnB_err": 0.44, "d_mean_lnL": 9.42, "d_mean_lnL_err": 0.16, "occam_w0wa": 4.54, "occam_err": 0.44, "dchi2_MAP": -21.0},
+        {"dataset": "DR1+CMB+Pantheon+", "lnB_w0wa_L": -1.54, "lnB_err": 0.44, "d_mean_lnL": 3.34, "d_mean_lnL_err": 0.17, "occam_w0wa": 4.87, "occam_err": 0.43, "dchi2_MAP": -7.8},
+        {"dataset": "DR1+CMB+Union3",    "lnB_w0wa_L":  1.62, "lnB_err": 0.44, "d_mean_lnL": 6.03, "d_mean_lnL_err": 0.16, "occam_w0wa": 4.41, "occam_err": 0.43, "dchi2_MAP": -12.8},
+        {"dataset": "DR1+CMB+DESY5",     "lnB_w0wa_L":  2.35, "lnB_err": 0.44, "d_mean_lnL": 7.67, "d_mean_lnL_err": 0.16, "occam_w0wa": 5.32, "occam_err": 0.43, "dchi2_MAP": -15.2},
     ]
     for r in desi_bayes:
         r["identity_residual"] = round(r["lnB_w0wa_L"] - (r["d_mean_lnL"] - r["occam_w0wa"]), 4)
         # Note: Laplace approx: Occam_Laplace = -ln(2*pi / (V_eff * FoM))
         if r["dataset"].startswith("DR2"):
             r["dlnL_MAP_from_dchi2"] = round(-0.5 * r["dchi2_MAP"], 3)
-            # Implied Occam from MAP: dlnL_MAP - lnB
             r["occam_from_MAP"] = round(r["dlnL_MAP_from_dchi2"] - r["lnB_w0wa_L"], 3)
             r["implied_FoM_Laplace"] = round(float(desi_area_eff) * math.exp(r["occam_from_MAP"]) / (2.0 * math.pi), 2)
 
+    # Within-paper check 2: Shlivko (arXiv:2512.20832 Table 1, ThawingBayesRev_revised.tex l. 203-204, 255-259)
+    # Uses P-ACT (Planck PR3 low-l TT + Sroll2 low-l EE + partial PR3 high-l + ACT DR6) + actplanck_baseline lensing.
+    # Quoted uncertainties: +-0.1 (dlnL_max), +-0.2 (dAIC, dBIC), +-0.4 (dlnZ).
     shlivko_2512 = [
-        {"dataset": "DESI+CMB",     "dlnZ_inf": -0.7, "dlnZ_uni": -0.7, "dlnL_max": 0.1, "dAIC": 3.8,  "dBIC": 13.3},
-        {"dataset": "DESI+CMB+PP",  "dlnZ_inf":  0.5, "dlnZ_uni":  0.8, "dlnL_max": 1.9, "dAIC": 0.1,  "dBIC": 11.7},
-        {"dataset": "DESI+CMB+U3",  "dlnZ_inf":  1.7, "dlnZ_uni":  2.1, "dlnL_max": 3.6, "dAIC": -3.2, "dBIC": 6.3},
-        {"dataset": "DESI+CMB+D5*", "dlnZ_inf":  5.0, "dlnZ_uni":  5.5, "dlnL_max": 6.9, "dAIC": -9.9, "dBIC": 1.9},
-        {"dataset": "DESI+CMB+DD",  "dlnZ_inf":  1.5, "dlnZ_uni":  2.4, "dlnL_max": 3.5, "dAIC": -3.1, "dBIC": 8.7},
+        {"dataset": "DESI+CMB",     "dlnZ_inf": -0.7, "dlnZ_uni": -0.7, "dlnZ_err": 0.4, "dlnL_max": 0.1, "dlnL_max_err": 0.1, "dAIC": 3.8,  "dBIC": 13.3},
+        {"dataset": "DESI+CMB+PP",  "dlnZ_inf":  0.5, "dlnZ_uni":  0.8, "dlnZ_err": 0.4, "dlnL_max": 1.9, "dlnL_max_err": 0.1, "dAIC": 0.1,  "dBIC": 11.7},
+        {"dataset": "DESI+CMB+U3",  "dlnZ_inf":  1.7, "dlnZ_uni":  2.1, "dlnZ_err": 0.4, "dlnL_max": 3.6, "dlnL_max_err": 0.1, "dAIC": -3.2, "dBIC": 6.3},
+        {"dataset": "DESI+CMB+D5*", "dlnZ_inf":  5.0, "dlnZ_uni":  5.5, "dlnZ_err": 0.4, "dlnL_max": 6.9, "dlnL_max_err": 0.1, "dAIC": -9.9, "dBIC": 1.9},
+        {"dataset": "DESI+CMB+DD",  "dlnZ_inf":  1.5, "dlnZ_uni":  2.4, "dlnZ_err": 0.4, "dlnL_max": 3.5, "dlnL_max_err": 0.1, "dAIC": -3.1, "dBIC": 8.7},
     ]
     for r in shlivko_2512:
         r["occam_inf_from_MAP"] = round(r["dlnL_max"] - r["dlnZ_inf"], 3)
@@ -194,10 +198,18 @@ def prior_volume_exact():
             "quintomB_fraction_exact": str(y6_area_qb / y6_area_eff),
             "quintomB_fraction_float": round(float(y6_area_qb / y6_area_eff), 8),
         },
+        "desi_2503_14743_cmb_likelihood": "Planck PR4 CamSpec high-l TTTEEE + Planck 2018 low-l TT/EE + PR4/ACT DR6 lensing",
+        "shlivko_2512_20832_cmb_likelihood": "P-ACT (Planck PR3 low-l TT + Sroll2 low-l EE + partial PR3 high-l + ACT DR6) + actplanck_baseline lensing",
         "desi_2503_14743_tab3_bayes": desi_bayes,
         "shlivko_2512_20832_tab1_thawing": shlivko_2512,
-        "occam_gap_D5_CPL_minus_thawing_inf_nats": round(5.62 - 1.9, 3),
-        "dlnL_gap_D5_CPL_minus_thawing_nats": round(10.5 - 6.9, 3),
+        "cross_paper_bayes_reconciliation_status": "withdrawn_in_revision_2",
+        "cross_paper_reconciliation_note": (
+            "Cross-paper Bayes-factor reconciliation between arXiv:2503.14743 Table 3 and arXiv:2512.20832 Table 1 "
+            "was withdrawn in revision 2: arXiv:2503.14743 uses Planck PR4 CamSpec high-l TTTEEE while arXiv:2512.20832 "
+            "uses P-ACT (partial Planck PR3 high-l + ACT DR6), so 10.5 vs 6.9 in dlnL_max and 4.88 +- 0.44 vs 5.0 +- 0.4 "
+            "in evidence are not on the same likelihood (and 5.0 vs 4.88 differs by only 0.12 nats, well within the quoted uncertainties). "
+            "Only within-paper internal consistency checks are retained."
+        ),
     }
 
 
@@ -246,7 +258,8 @@ def fisher_matrix_union3_cmbcomp():
     w_p = float(x0[3] + x0[4] * (1.0 - a_p))
     # Compare Laplace Bayes factor with DESI Extended Table 3 (DR2+CMB+Union3)
     dchi2 = t1["joint_fits_offline"]["DESI_DR2_cov+CMBcomp+Union3"]["w0waCDM"]["dchi2"]
-    V_eff = 17.5
+    # Consistent exact DESI DR2 effective prior area V_eff = 31/2 = 15.5
+    V_eff = 15.5
     lnB_laplace = -0.5 * dchi2 + math.log(2.0 * math.pi * math.sqrt(det_cw) / V_eff)
     # Distance to LCDM in 2D Gaussian Fisher ellipse
     dw = np.array([x0[3] + 1.0, x0[4]])
@@ -323,7 +336,7 @@ def pade_projection_phantomx_theorem():
 
 def main():
     out = {
-        "theorem": "Theorem 2: CPL pivot/Fisher geometry, exact rational prior volumes, Laplace-Bayes Occam gap, and PhantomX projection bias",
+        "theorem": "Theorem 2: CPL pivot/Fisher geometry, exact rational prior volumes, within-paper Bayes/AIC checks, and PhantomX projection bias",
         "symbolic_identities": symbolic_pivot_and_laplace(),
         "prior_volumes_and_bayes": prior_volume_exact(),
         "fisher_DR2_CMBcomp_Union3": fisher_matrix_union3_cmbcomp(),

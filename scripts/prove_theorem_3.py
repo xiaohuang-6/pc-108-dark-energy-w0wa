@@ -225,9 +225,11 @@ def mirage_1param_fit_dr2_union3():
 
 
 def schur_sn_step_offset_sensitivity():
-    # Exact Schur-complement linear response of (wb, wbc, h, w0, wa) to a low-z step offset
-    # delta_mu(z) = dm * Theta(z_step - z) in Union3 (z_step = 0.10, i.e., bin00 & bin01)
-    # Using exact gradient g_dm = d(chi2)/d(theta) | dm -> d(theta)/d(dm) = -H^{-1} * (d^2 chi2 / d theta d dm)
+    # Hypothetical cut-dependent Schur-complement linear response of (wb, wbc, h, w0, wa)
+    # to a low-z step offset delta_mu(z) = dm * Theta(z_step - z) in Union3:
+    #   - cut_z_le_0p05: 1 bin shifted (bin00, z = 0.05 only)
+    #   - cut_z_le_0p10: 2 bins shifted (bin00, z = 0.05 and bin01, z = 0.10)
+    # Presented alongside the measured Union3.1 host-mass correction (arXiv:2601.19424).
     t1 = json.loads(T1_PATH.read_text())
     fit = t1["joint_fits_offline"]["DESI_DR2_cov+CMBcomp+Union3"]["w0waCDM"]
     x0 = np.array([fit["wb"], fit["wbc"], fit["h"], fit["w0"], fit["wa"]], dtype=float)
@@ -236,55 +238,85 @@ def schur_sn_step_offset_sensitivity():
     cmb_mu, cmb_cinv, _ = t1mod.load_cmb_comp()
     u3_z, u3_mb, u3_cinv, _ = t1mod.load_union3()
     c1 = u3_cinv.sum(axis=1); oco = float(c1.sum())
-    step_vec = (u3_z <= 0.101).astype(float)
 
-    def chi2_with_dm(x, dm):
-        mb_s = u3_mb + dm * step_vec
-        c_cmb, om, wr, rd = t1mod.cmb_comp_chi2_and_rd(x[0], x[1], x[2], x[3], x[4], cmb_mu, cmb_cinv)
-        c_b = t1mod.bao_chi2(dr2_z, dr2_v, dr2_q, dr2_cinv, om, x[3], x[4], x[2], rd, wr)
-        c_s = t1mod.sn_chi2_marg_M(u3_z, u3_z, mb_s, u3_cinv, om, x[3], x[4], wr, c1, oco)
-        return c_cmb + c_b + c_s
+    def run_step_cut(z_step: float, tag: str) -> dict:
+        step_vec = (u3_z <= z_step + 0.001).astype(float)
 
-    eps = np.array([1e-5, 5e-5, 5e-5, 2e-4, 5e-4])
-    f0 = chi2_with_dm(x0, 0.0)
-    H = np.zeros((5, 5))
-    b = np.zeros(5)
-    ddm = 1e-4
-    for i in range(5):
-        ei = np.zeros(5); ei[i] = eps[i]
-        H[i, i] = (chi2_with_dm(x0 + ei, 0.0) - 2.0 * f0 + chi2_with_dm(x0 - ei, 0.0)) / (eps[i] ** 2)
-        b[i] = (chi2_with_dm(x0 + ei, ddm) - chi2_with_dm(x0 + ei, -ddm) - chi2_with_dm(x0 - ei, ddm) + chi2_with_dm(x0 - ei, -ddm)) / (4.0 * eps[i] * ddm)
-        for j in range(i + 1, 5):
-            ej = np.zeros(5); ej[j] = eps[j]
-            H[i, j] = H[j, i] = (chi2_with_dm(x0 + ei + ej, 0.0) - chi2_with_dm(x0 + ei - ej, 0.0) - chi2_with_dm(x0 - ei + ej, 0.0) + chi2_with_dm(x0 - ei - ej, 0.0)) / (4.0 * eps[i] * eps[j])
-    dx_ddm = -np.linalg.solve(H, b)
+        def chi2_with_dm(x, dm):
+            mb_s = u3_mb + dm * step_vec
+            c_cmb, om, wr, rd = t1mod.cmb_comp_chi2_and_rd(x[0], x[1], x[2], x[3], x[4], cmb_mu, cmb_cinv)
+            c_b = t1mod.bao_chi2(dr2_z, dr2_v, dr2_q, dr2_cinv, om, x[3], x[4], x[2], rd, wr)
+            c_s = t1mod.sn_chi2_marg_M(u3_z, u3_z, mb_s, u3_cinv, om, x[3], x[4], wr, c1, oco)
+            return c_cmb + c_b + c_s
 
-    # Also directly refit Union3 with dm = +0.04 mag and -0.04 mag to verify Schur prediction!
-    refits = []
-    for dm_test in [-0.04, 0.0, 0.04]:
-        mb_s = u3_mb + dm_test * step_vec
-        jr, _, _, _, _ = t1mod.run_suite_joint(
-            f"DR2+CMBcomp+Union3_dm_{dm_test:+.2f}", (dr2_z, dr2_v, dr2_q, dr2_cinv), (cmb_mu, cmb_cinv),
-            (u3_z, u3_z, mb_s, u3_cinv, c1, oco),
-        )
-        refits.append({
-            "dm_mag": dm_test,
-            "w0": round(jr["w0waCDM"]["w0"], 6),
-            "wa": round(jr["w0waCDM"]["wa"], 6),
-            "dchi2": round(jr["w0waCDM"]["dchi2"], 6),
-            "sigma_2dof": round(jr["w0waCDM"]["sigma_2dof"], 4),
-            "z_cross": round(jr["w0waCDM"]["z_cross"], 6) if jr["w0waCDM"]["z_cross"] is not None else None,
-        })
+        eps = np.array([1e-5, 5e-5, 5e-5, 2e-4, 5e-4])
+        f0 = chi2_with_dm(x0, 0.0)
+        H = np.zeros((5, 5))
+        b = np.zeros(5)
+        ddm = 1e-4
+        for i in range(5):
+            ei = np.zeros(5); ei[i] = eps[i]
+            H[i, i] = (chi2_with_dm(x0 + ei, 0.0) - 2.0 * f0 + chi2_with_dm(x0 - ei, 0.0)) / (eps[i] ** 2)
+            b[i] = (chi2_with_dm(x0 + ei, ddm) - chi2_with_dm(x0 + ei, -ddm) - chi2_with_dm(x0 - ei, ddm) + chi2_with_dm(x0 - ei, -ddm)) / (4.0 * eps[i] * ddm)
+            for j in range(i + 1, 5):
+                ej = np.zeros(5); ej[j] = eps[j]
+                H[i, j] = H[j, i] = (chi2_with_dm(x0 + ei + ej, 0.0) - chi2_with_dm(x0 + ei - ej, 0.0) - chi2_with_dm(x0 - ei + ej, 0.0) + chi2_with_dm(x0 - ei - ej, 0.0)) / (4.0 * eps[i] * eps[j])
+        dx_ddm = -np.linalg.solve(H, b)
+
+        refits = []
+        for dm_test in [-0.04, 0.0, 0.04]:
+            mb_s = u3_mb + dm_test * step_vec
+            jr, _, _, _, _ = t1mod.run_suite_joint(
+                f"DR2+CMBcomp+Union3_{tag}_dm_{dm_test:+.2f}", (dr2_z, dr2_v, dr2_q, dr2_cinv), (cmb_mu, cmb_cinv),
+                (u3_z, u3_z, mb_s, u3_cinv, c1, oco),
+            )
+            refits.append({
+                "dm_mag": dm_test,
+                "w0": round(jr["w0waCDM"]["w0"], 6),
+                "wa": round(jr["w0waCDM"]["wa"], 6),
+                "dchi2": round(jr["w0waCDM"]["dchi2"], 6),
+                "sigma_2dof": round(jr["w0waCDM"]["sigma_2dof"], 4),
+                "z_cross": round(jr["w0waCDM"]["z_cross"], 6) if jr["w0waCDM"]["z_cross"] is not None else None,
+            })
+        return {
+            "z_step": z_step,
+            "n_bins_shifted": int(step_vec.sum()),
+            "shifted_redshifts": [float(z) for z in u3_z[step_vec > 0.5]],
+            "dw0_ddm_per_mag": round(float(dx_ddm[3]), 6),
+            "dwa_ddm_per_mag": round(float(dx_ddm[4]), 6),
+            "dh_ddm_per_mag": round(float(dx_ddm[2]), 6),
+            "predicted_shift_at_0p04mag": {
+                "dw0": round(float(0.04 * dx_ddm[3]), 6),
+                "dwa": round(float(0.04 * dx_ddm[4]), 6),
+            },
+            "exact_refits": refits,
+        }
+
+    cut_0p05 = run_step_cut(0.05, "z005")
+    cut_0p10 = run_step_cut(0.10, "z010")
+    # Measured Union3.1 host-mass correction from arXiv:2601.19424 (abstract.tex & tab_compare_sn_results.tex)
+    measured_u31 = {
+        "source": "arXiv:2601.19424 (Hoyt et al. 2026, Union3.1 LSTP host masses)",
+        "lowz_discrepancy_union3_vs_pantheon_mag": {"before": ">0.03", "after": "0.01"},
+        "DESI_DR2_Planck_Union3_orig": {"w0": -0.667, "wa": -1.09, "dchi2": -17.4, "sigma": 3.8, "om_sn_only": 0.356},
+        "DESI_DR2_Planck_Union3p1": {"w0": -0.719, "wa": -0.95, "dchi2": -14.4, "sigma": 3.4, "om_sn_only": 0.344},
+        "DESI_DR2_Planck_PantheonPlus_orig": {"w0": -0.838, "wa": -0.62, "dchi2": -10.7, "sigma": 2.8, "om_sn_only": 0.332},
+        "DESI_DR2_Planck_PantheonPlus_corr": {"w0": -0.813, "wa": -0.68, "dchi2": -13.2, "sigma": 3.2, "om_sn_only": 0.342},
+        "DESI_DR2_Planck_DES_SN5YR_orig": {"w0": -0.752, "wa": -0.86, "dchi2": -21.0, "sigma": 4.2, "om_sn_only": 0.352},
+        "DESI_DR2_Planck_DES_Dovekie_DESI_assump": {"w0": -0.806, "wa": -0.73, "dchi2": -14.3, "sigma": 3.4, "om_sn_only": 0.330},
+    }
     return {
-        "z_step": 0.10, "n_bins_shifted": int(step_vec.sum()),
-        "dw0_ddm_per_mag": round(float(dx_ddm[3]), 6),
-        "dwa_ddm_per_mag": round(float(dx_ddm[4]), 6),
-        "dh_ddm_per_mag": round(float(dx_ddm[2]), 6),
-        "predicted_shift_at_0p04mag": {
-            "dw0": round(float(0.04 * dx_ddm[3]), 6),
-            "dwa": round(float(0.04 * dx_ddm[4]), 6),
-        },
-        "exact_refits": refits,
+        "test_type": "hypothetical_cut_dependent_sensitivity_test",
+        "z_step": cut_0p10["z_step"],
+        "n_bins_shifted": cut_0p10["n_bins_shifted"],
+        "dw0_ddm_per_mag": cut_0p10["dw0_ddm_per_mag"],
+        "dwa_ddm_per_mag": cut_0p10["dwa_ddm_per_mag"],
+        "dh_ddm_per_mag": cut_0p10["dh_ddm_per_mag"],
+        "predicted_shift_at_0p04mag": cut_0p10["predicted_shift_at_0p04mag"],
+        "exact_refits": cut_0p10["exact_refits"],
+        "cut_z_le_0p05": cut_0p05,
+        "cut_z_le_0p10": cut_0p10,
+        "measured_union3p1_2601_19424": measured_u31,
     }
 
 

@@ -52,7 +52,7 @@
     "fisher_max_eig": 359930097.4764293,
     "fisher_min_eig": 9.601691216469865,
     "fom_identity_rel_err": 2.957054638171365e-16,
-    "lnB_laplace_DR2_CMBcomp_Union3": 1.2928916399005983,
+    "lnB_laplace_DR2_CMBcomp_Union3": 1.414252496904865,
     "mahalanobis_dchi2_to_LCDM": 12.021307694586845,
     "mle_params": {
       "h": 0.6592953498080847,
@@ -61,7 +61,7 @@
       "wb": 0.0222687391208302,
       "wbc": 0.14154957813338423
     },
-    "occam_laplace_nats": 5.5898684589587395,
+    "occam_laplace_nats": 5.468507601954473,
     "sigma_w0": 0.09038456251726645,
     "sigma_wa": 0.311443031422914,
     "sigma_wp": 0.03340646608822247,
@@ -194,67 +194,87 @@
       "w0_range": "[-3, -0.33]",
       "wa_range": "[-3, 3]"
     },
+    "cross_paper_bayes_reconciliation_status": "withdrawn_in_revision_2",
+    "cross_paper_reconciliation_note": "Cross-paper Bayes-factor reconciliation between arXiv:2503.14743 Table 3 and arXiv:2512.20832 Table 1 was withdrawn in revision 2: arXiv:2503.14743 uses Planck PR4 CamSpec high-l TTTEEE while arXiv:2512.20832 uses P-ACT (partial Planck PR3 high-l + ACT DR6), so 10.5 vs 6.9 in dlnL_max and 4.88 +- 0.44 vs 5.0 +- 0.4 in evidence are not on the same likelihood (and 5.0 vs 4.88 differs by only 0.12 nats, well within the quoted uncertainties). Only within-paper internal consistency checks are retained.",
+    "desi_2503_14743_cmb_likelihood": "Planck PR4 CamSpec high-l TTTEEE + Planck 2018 low-l TT/EE + PR4/ACT DR6 lensing",
     "desi_2503_14743_tab3_bayes": [
       {
         "d_mean_lnL": 4.53,
+        "d_mean_lnL_err": 0.17,
         "dataset": "DR2+CMB+Pantheon+",
         "dchi2_MAP": -10.7,
         "dlnL_MAP_from_dchi2": 5.35,
         "identity_residual": -0.01,
         "implied_FoM_Laplace": 1005.22,
+        "lnB_err": 0.44,
         "lnB_w0wa_L": -0.66,
+        "occam_err": 0.43,
         "occam_from_MAP": 6.01,
         "occam_w0wa": 5.18
       },
       {
         "d_mean_lnL": 7.78,
+        "d_mean_lnL_err": 0.16,
         "dataset": "DR2+CMB+Union3",
         "dchi2_MAP": -17.4,
         "dlnL_MAP_from_dchi2": 8.7,
         "identity_residual": -0.0,
         "implied_FoM_Laplace": 715.49,
+        "lnB_err": 0.44,
         "lnB_w0wa_L": 3.03,
+        "occam_err": 0.43,
         "occam_from_MAP": 5.67,
         "occam_w0wa": 4.75
       },
       {
         "d_mean_lnL": 9.42,
+        "d_mean_lnL_err": 0.16,
         "dataset": "DR2+CMB+DESY5",
         "dchi2_MAP": -21.0,
         "dlnL_MAP_from_dchi2": 10.5,
         "identity_residual": 0.0,
         "implied_FoM_Laplace": 680.59,
+        "lnB_err": 0.44,
         "lnB_w0wa_L": 4.88,
+        "occam_err": 0.44,
         "occam_from_MAP": 5.62,
         "occam_w0wa": 4.54
       },
       {
         "d_mean_lnL": 3.34,
+        "d_mean_lnL_err": 0.17,
         "dataset": "DR1+CMB+Pantheon+",
         "dchi2_MAP": -7.8,
         "identity_residual": -0.01,
+        "lnB_err": 0.44,
         "lnB_w0wa_L": -1.54,
+        "occam_err": 0.43,
         "occam_w0wa": 4.87
       },
       {
         "d_mean_lnL": 6.03,
+        "d_mean_lnL_err": 0.16,
         "dataset": "DR1+CMB+Union3",
         "dchi2_MAP": -12.8,
         "identity_residual": 0.0,
+        "lnB_err": 0.44,
         "lnB_w0wa_L": 1.62,
+        "occam_err": 0.43,
         "occam_w0wa": 4.41
       },
       {
         "d_mean_lnL": 7.67,
+        "d_mean_lnL_err": 0.16,
         "dataset": "DR1+CMB+DESY5",
         "dchi2_MAP": -15.2,
         "identity_residual": 0.0,
+        "lnB_err": 0.44,
         "lnB_w0wa_L": 2.35,
+        "occam_err": 0.43,
         "occam_w0wa": 5.32
       }
     ],
-    "dlnL_gap_D5_CPL_minus_thawing_nats": 3.6,
-    "occam_gap_D5_CPL_minus_thawing_inf_nats": 3.72,
+    "shlivko_2512_20832_cmb_likelihood": "P-ACT (Planck PR3 low-l TT + Sroll2 low-l EE + partial PR3 high-l + ACT DR6) + actplanck_baseline lensing",
     "shlivko_2512_20832_tab1_thawing": [
       {
         "dAIC": 3.8,
@@ -262,6 +282,8 @@
         "dBIC": 13.3,
         "dataset": "DESI+CMB",
         "dlnL_max": 0.1,
+        "dlnL_max_err": 0.1,
+        "dlnZ_err": 0.4,
         "dlnZ_inf": -0.7,
         "dlnZ_uni": -0.7,
         "implied_N_from_BIC_AIC": 854.1,
@@ -274,6 +296,8 @@
         "dBIC": 11.7,
         "dataset": "DESI+CMB+PP",
         "dlnL_max": 1.9,
+        "dlnL_max_err": 0.1,
+        "dlnZ_err": 0.4,
         "dlnZ_inf": 0.5,
         "dlnZ_uni": 0.8,
         "implied_N_from_BIC_AIC": 2440.6,
@@ -286,6 +310,8 @@
         "dBIC": 6.3,
         "dataset": "DESI+CMB+U3",
         "dlnL_max": 3.6,
+        "dlnL_max_err": 0.1,
+        "dlnZ_err": 0.4,
         "dlnZ_inf": 1.7,
         "dlnZ_uni": 2.1,
         "implied_N_from_BIC_AIC": 854.1,
@@ -298,6 +324,8 @@
         "dBIC": 1.9,
         "dataset": "DESI+CMB+D5*",
         "dlnL_max": 6.9,
+        "dlnL_max_err": 0.1,
+        "dlnZ_err": 0.4,
         "dlnZ_inf": 5.0,
         "dlnZ_uni": 5.5,
         "implied_N_from_BIC_AIC": 2697.3,
@@ -310,6 +338,8 @@
         "dBIC": 8.7,
         "dataset": "DESI+CMB+DD",
         "dlnL_max": 3.5,
+        "dlnL_max_err": 0.1,
+        "dlnZ_err": 0.4,
         "dlnZ_inf": 1.5,
         "dlnZ_uni": 2.4,
         "implied_N_from_BIC_AIC": 2697.3,
@@ -333,5 +363,5 @@
     "var_wp_times_caa_minus_det_residual": "0",
     "z_p_formula": "-c0a/(c0a + caa)"
   },
-  "theorem": "Theorem 2: CPL pivot/Fisher geometry, exact rational prior volumes, Laplace-Bayes Occam gap, and PhantomX projection bias"
+  "theorem": "Theorem 2: CPL pivot/Fisher geometry, exact rational prior volumes, within-paper Bayes/AIC checks, and PhantomX projection bias"
 }
