@@ -249,29 +249,70 @@ def verify_t5(t5: dict) -> dict:
     for name, p in sd["parametrizations"].items():
         assert p["ode_residual"] == "0", f"{name} ode_residual != 0"
         assert p["lnf_at_1"] == "0", f"{name} lnf_at_1 != 0"
-    tb = t5["tcc_bounds_and_counterexamples"]
-    assert float(tb["CPL_w0_minus1_asymp_rel_err_mp80"]) < 1e-55
+    tb = t5["tcc_bounds"]
+    assert "counterexamples_2504_07791_tab1" not in tb, "Withdrawn counterexamples key must be absent"
+    assert float(tb["CPL_w0_minus1_today_red_asymp_rel_err_mp80"]) < 1e-55
     for obs in tb["observational_fits_vs_tcc"]:
-        assert obs["satisfies_tcc"] is True
-    ces = {c["id"]: c for c in tb["counterexamples_2504_07791_tab1"]}
-    assert set(ces.keys()) == {"CE-A", "CE-B", "CE-C", "CE-D", "CE-E"}
-    assert ces["CE-A"]["satisfies_2504_07791_tab1_cond"] is True and ces["CE-A"]["crosses_in_past_a_in_0_1"] is False
-    assert ces["CE-B"]["satisfies_2504_07791_tab1_cond"] is True and ces["CE-B"]["crosses_in_past_a_in_0_1"] is False
-    assert ces["CE-C"]["satisfies_2504_07791_tab1_cond"] is True and ces["CE-C"]["crosses_in_past_a_in_0_1"] is False
-    assert ces["CE-D"]["asymptotic_w_gt_minus_1_3"] is True and ces["CE-D"]["satisfies_2504_07791_tab1_cond"] is False
-    assert ces["CE-E"]["satisfies_2504_07791_tab1_cond"] is True and ces["CE-E"]["violates_integrated_TCC"] is True
-    return {"tcc_log10_wa_min": tb["CPL_w0_minus1_log10_abs_wa_min"], "tcc_ces": len(ces)}
+        assert obs["satisfies_tcc_eq16_lit_73"] is True
+        assert obs["satisfies_tcc_eq14_lit_116p4"] is True
+        assert obs["satisfies_tcc_today_red"] is True
+
+    mp.mp.dps = 80
+    ode = mp.mpf("1") - mp.mpf("0.311")
+    expected_ids = [
+        "eq16_reheating_reduced",
+        "eq16_eq_literal_73",
+        "eq16_reheating_full",
+        "eq14_raddom_reduced",
+        "eq14_eq_literal_116p4",
+        "eq14_raddom_full",
+        "today_a0_reduced_weak",
+        "today_a0_full_weak",
+    ]
+    th_list = tb["thresholds"]
+    assert [r["id"] for r in th_list] == expected_ids, "TCC threshold IDs mismatch"
+    prev_wa = None
+    for row in th_list:
+        N_val = mp.mpf(str(row["N_tcc_efolds"]))
+        eps_asymp = (mp.mpf(2) / 3) * mp.sqrt(ode) * mp.exp(-1 - N_val)
+        wa_stored = mp.mpf(row["CPL_w0_minus1_abs_wa_min_str"])
+        rel = abs(wa_stored - eps_asymp) / eps_asymp
+        assert rel < mp.mpf("1e-7"), f"TCC bound mismatch for {row['id']}: rel={rel}"
+        log10_re = float(mp.log10(wa_stored))
+        assert abs(log10_re - row["CPL_w0_minus1_log10_abs_wa_min"]) < 1e-6, f"log10 mismatch for {row['id']}"
+        if row["id"].startswith("today_"):
+            assert row["role"] == "weak_necessary_condition_from_today"
+        else:
+            assert row["role"] == "early_initial_time_bound"
+        if prev_wa is not None:
+            assert wa_stored < prev_wa, f"Non-monotonic TCC bounds at {row['id']}"
+        prev_wa = wa_stored
+    th_map = {r["id"]: r for r in th_list}
+    return {
+        "tcc_log10_wa_min_today_weak": tb["CPL_w0_minus1_today_red_log10_abs_wa_min"],
+        "tcc_log10_wa_min_eq14_lit": th_map["eq14_eq_literal_116p4"]["CPL_w0_minus1_log10_abs_wa_min"],
+        "tcc_log10_wa_min_eq16_lit": th_map["eq16_eq_literal_73"]["CPL_w0_minus1_log10_abs_wa_min"],
+    }
 
 
 def verify_t6(t6: dict) -> dict:
     assert t6["source_count"] == 22
     assert t6["latex_opened_count"] == 20
-    assert t6["catch_count"] == 10
+    assert t6["catch_count"] == 9
+    assert t6["withdrawn_count"] == 1
     assert len(t6["sources"]) == 22
-    assert len(t6["catches"]) == 10
+    assert len(t6["catches"]) == 9
+    assert len(t6["withdrawn_entries"]) == 1
     ids = [c["id"] for c in t6["catches"]]
-    assert ids == [f"C{i}" for i in range(1, 11)]
-    return {"t6_sources": t6["source_count"], "t6_latex": t6["latex_opened_count"], "t6_catches": t6["catch_count"]}
+    assert ids == ["C1", "C2", "C3", "C4", "C6", "C7", "C8", "C9", "C10"]
+    assert t6["withdrawn_entries"][0]["id"] == "C5"
+    assert t6["withdrawn_entries"][0]["status"] == "withdrawn (revision 1)"
+    return {
+        "t6_sources": t6["source_count"],
+        "t6_latex": t6["latex_opened_count"],
+        "t6_catches": t6["catch_count"],
+        "t6_withdrawn": t6["withdrawn_count"],
+    }
 
 
 def verify_bundle(bundle: dict) -> dict:
@@ -301,7 +342,7 @@ def run_tamper_suite(bundle: dict) -> int:
         ("T4_bad_vikman", lambda b: b["t4"]["vikman_nogo"].update({"vikman_eq_residual": "X"})),
         ("T4_flip_eta3", lambda b: b["t4"]["pade_and_coupled_identities"].update({"shlivko_eta0_eq_3_equals_caldwell_linder_upper_envelope": False})),
         ("T5_bad_cpl_ode", lambda b: b["t5"]["symbolic_density_evolution"]["parametrizations"]["CPL"].update({"ode_residual": "1"})),
-        ("T5_flip_cee", lambda b: b["t5"]["tcc_bounds_and_counterexamples"]["counterexamples_2504_07791_tab1"][4].update({"violates_integrated_TCC": False})),
+        ("T5_bad_eq16_wa", lambda b: b["t5"]["tcc_bounds"]["thresholds"][1].update({"CPL_w0_minus1_log10_abs_wa_min": -60.92})),
     ]
     assert len(mutations) == 16
     rejected = 0

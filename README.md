@@ -17,8 +17,8 @@ Self-contained verification repository for a **partial result** on OpenRSI Physi
   - `prove_theorem_2.py` — Symbolic CPL pivot/Fisher geometry, exact rational prior-box volumes (`fractions.Fraction`), Bayes-factor reconciliation (`arXiv:2503.14743` vs. `arXiv:2512.20832`), and `80`-dps Padé-$w$ thawing-to-CPL projection theorem.
   - `prove_theorem_3.py` — Symbolic & `80`-dps Fréchet distance-integral kernels, exact CMB Mirage slope `s_mirage(Omega_m)`, 1-parameter Mirage fit, and Schur-complement SN step-offset sensitivity.
   - `prove_theorem_4.py` — Symbolic Vikman (`astro-ph/0407107`) no-go theorem & degenerate extension, Padé-$w$ `eta_0 = 3` identity, coupled DM–DE identity, canonical Klein–Gordon RK4 ODEs, and `85`-dps integrated NEC violation bounds.
-  - `prove_theorem_5.py` — Symbolic $f_{\mathrm{DE}}(a)$ verification for `CPL`/`BA`/`EXP`/`LOG`/`JBP`, exact `80`-dps integrated TCC bounds, and five counterexamples (`CE-A`–`CE-E`) to `arXiv:2504.07791` Table 1.
-  - `audit_literature.py` — Catalog of `22` primary sources (`20` LaTeX bundles + `2` PDFs) and `10` verified catches (`C1`–`C10`).
+  - `prove_theorem_5.py` — Symbolic $f_{\mathrm{DE}}(a)$ verification for `CPL`/`BA`/`EXP`/`LOG`/`JBP` and `80`-dps integrated TCC bounds across early initial times (`arXiv:2504.07791` Eqs. 14 & 16) and the weak necessary bound from today ($a_0 = 1$).
+  - `audit_literature.py` — Catalog of `22` primary sources (`20` LaTeX bundles + `2` PDFs), `9` active verified catches (`C1`–`C4`, `C6`–`C10`), and `1` revision-1 withdrawn entry (`C5`).
   - `check_all.py` — Master offline verifier (anti-`-O` guard, raw SHA-256 check, independent `chi^2`/SymPy/Arb/Fraction checks, Markdown math-balance/leak/pyc hygiene checks, and `16/16` adversarial tamper suite).
 
 ## Reproducing

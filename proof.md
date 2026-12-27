@@ -6,7 +6,7 @@
 
 `PC-108` (`PC-000108`, founding collection, `Cosmology` / `Dark energy & expansion`, status `open`, verification `V6`, no official checker) asks whether, under general relativity, the dark-energy density $\rho_{\mathrm{DE}}(a)$ is strictly constant across cosmic time ($w = -1$) or evolves across cosmic epochs. It is listed as a special case of `PC-107` (physical origin of late-time cosmic acceleration).
 
-No prior solution issue or duplicate submission exists for `PC-108` / `PC-000108` on the Physics Commons repository (`--state all`). Unrelated cosmology submissions exist on separate cards (`PC-107` on luminal Horndeski fifth-force/growth-slip bounds, `PC-118` on dark-density drawdown ceilings, and `PC-15120` on `LRG2` leverage); the present work is an independent, self-contained synthesis delivering **six rigorously certified components** backed by exact official covariance tables (`DESI DR1`, `DESI DR2`, `Union3`, plus external full-catalog fits of `Pantheon+`, `DES-SN5YR`, and `DES-Dovekie`), `SymPy 1.14.0`, exact rational arithmetic (`fractions.Fraction`), `85`-dps `python-flint` (Arb) ball arithmetic, `80`-dps `mpmath`, and direct LaTeX inspection of `20` arXiv e-prints plus `2` PDFs (`22` primary sources).
+No prior solution issue or duplicate submission exists for `PC-108` / `PC-000108` on the Physics Commons repository (`--state all`). Unrelated cosmology submissions exist on separate cards (`PC-107` on luminal Horndeski fifth-force/growth-slip bounds, `PC-118` on dark-density drawdown ceilings, and `PC-15120` on `LRG2` leverage); the present work is an independent, self-contained synthesis delivering **six rigorously certified components** backed by exact official covariance tables (`DESI DR1`, `DESI DR2`, `Union3`, plus external full-catalog fits of `Pantheon+`, `DES-SN5YR`, and `DES-Dovekie`), `SymPy 1.14.0`, exact rational arithmetic (`fractions.Fraction`), `85`-dps `python-flint` (Arb) ball arithmetic, `80`-dps `mpmath`, and direct LaTeX inspection of `20` arXiv e-prints plus `2` PDFs (`22` primary sources; `9` active catches `C1`–`C4`, `C6`–`C10`, with `C5` withdrawn in revision 1).
 
 ---
 
@@ -96,29 +96,36 @@ External unbinned supernova runs (`Pantheon+`, `DES-SN5YR`, `DES-Dovekie`, verif
 
 ---
 
-## Theorem 5 — Exact Integrated TCC Bounds and Five Counterexamples to `arXiv:2504.07791` Table 1
+## Theorem 5 — Integrated TCC Bounds Across Early and Today Initial Times
 
 ### Statement and Certified Results (`scripts/prove_theorem_5.py`, `data/theorem_5_tcc_bounds.json`)
 
 1. **Exact closed-form $f_{\mathrm{DE}}(a)$ for all 5 parametrizations (SymPy residual `0`).** `CPL`, `BA`, `EXP`, `LOG`, and `JBP` all satisfy $\frac{d\ln f_{\mathrm{DE}}}{da} + \frac{3(1+w(a))}{a} = 0$ and $\ln f_{\mathrm{DE}}(1) = 0$ identically (for `BA`, the correct sign is $+\frac{3}{2}w_a\ln\frac{a^2+(1-a)^2}{a^2}$, with exact extrema at $a_\pm = 1 \pm 1/\sqrt{2}$, $g(a_\pm) = (1\mp\sqrt{2})/2$).
 
-2. **Exact integrated finite-time TCC bound (`80`-dps `mpmath`).** Requiring $a_f H(a_f)/H_0 < M_{\mathrm{Pl}}/H_0$ ($N_{\mathrm{TCC}} = 138.68179908$ e-folds, $\log_{10}(M_{\mathrm{Pl}}/H_0) = 60.22874$) for CPL with $w_a < 0$ enforces the exact lower bound $|w_a| > |w_a|_{\mathrm{TCC}}^{\min}$:
-   - At $w_0 = -1.0$: $|w_a|_{\mathrm{TCC}}^{\min} = 1.202219562 \times 10^{-61}$ ($\log_{10} = -60.92001621$), matching the analytic asymptote $\frac{2}{3}\sqrt{\Omega_{\mathrm{DE}}}\,e^{-1-N_{\mathrm{TCC}}}$ to relative error `2.5403e-59`.
-   - At `DES Y6` $w_0 = -0.82$: $|w_a|_{\mathrm{TCC}}^{\min} = 4.335158399 \times 10^{-84}$ ($\log_{10} = -83.36299503$).
-   - All four observational fits (`DES Y6`, `DR2+Union3`, `DR2+DESY5`, `DR2+Pantheon+`) end acceleration within $a_{\mathrm{end}} \in [1.3061, 1.8140]$ (`0.267`–`0.596` future e-folds, margin $> 138.5$ e-folds below $N_{\mathrm{TCC}}$).
+2. **Integrated finite-time TCC bounds (`80`-dps `mpmath`, $\Omega_m = 0.311$, $\Omega_{\mathrm{DE}} = 0.689$, $H_0 = 67.4\,\mathrm{km/s/Mpc} = 1.438\times 10^{-42}\,\mathrm{GeV}$).** On the late-time branch $a \ge 1$ (neglecting $\Omega_r$, as in `arXiv:2504.07791` Sec. 2.4), requiring $\max_{a \ge 1}\ln(a E(a)) < N_{\mathrm{TCC}} = \ln(a_{\mathrm{init}} M_{\mathrm{Pl}}/H_0)$ for CPL with $w_a < 0$ yields the analytic asymptote at $w_0 = -1$,
+$$|w_a| > \frac{2}{3}\sqrt{\Omega_{\mathrm{DE}}}\,e^{-1 - N_{\mathrm{TCC}}}.$$
+Because the TCC counts e-folds from the epoch $a_{\mathrm{init}}$ when the gravitational EFT becomes valid rather than from today ($a_0 = 1$), setting $a_{\mathrm{init}} = 1$ yields **only a weak necessary condition** (`1.202219562e-61` for reduced $M_{\mathrm{Pl,red}} = 2.435\times 10^{18}\,\mathrm{GeV}$; `2.397743173e-62` for unreduced $m_{\mathrm{Pl}} = 1.2209\times 10^{19}\,\mathrm{GeV}$). Adopting the early initial times of `arXiv:2504.07791` Eq. (14) (`\label{tcconah}`, onset of radiation domination $a_r = 4.4\times 10^{-11}$, $N \approx 116.4$) and Eq. (16) (`\label{eq:bound}`, reheating $a_i = T_0/T_{\mathrm{rh}} \approx 10^{-29}$, $N \approx 73$) — which use the unreduced Planck mass $m_{\mathrm{Pl}} = 1.2209\times 10^{19}\,\mathrm{GeV}$ (reduced $M_{\mathrm{Pl,red}}$ shifts $N$ by $-\frac{1}{2}\ln(8\pi) = -1.6122$ and raises $|w_a|_{\min}$ by $\sqrt{8\pi} \approx 5.013$) — moves the $w_0 = -1$ lower bound up by $9$–$28$ orders of magnitude:
 
-3. **Five exact counterexamples (`CE-A`–`CE-E`) to `arXiv:2504.07791` Table 1.**
-   - `CE-A` (`CPL`, $w_0=-1.2, w_a=-0.5$): satisfies Table 1's quintom-B condition ($w_a<0, w_0+w_a<-1$), yet $w(a)\le -1.2<-1$ for all past $a\in(0,1]$ (crosses only in the future at $a_\times = 1.4$).
-   - `CE-B` (`EXP`, $w_0=-1.1, w_a=-0.5$): satisfies $w_0+w_a(e-1)<-1<w_0-w_a$ (`-1.959 < -1 < -0.6`), yet $w(1)=-1.1<-1$ today because the table checks $w(\infty)=w_0-w_a$ rather than $w(1)=w_0$.
-   - `CE-C` (`JBP`, $w_0=-1.05, w_a=-0.5$): satisfies $w_a<0, w_0+w_a/4<-1$, yet $\max_{a\in[0,1]} w(a) = -1.05 < -1$.
-   - `CE-D` (`CPL/LOG/JBP`, $w_0=0, w_a=0$): satisfies asymptotic $t\to\infty$ deceleration despite Table 1 stating strict $w_a < 0$.
-   - `CE-E` (`CPL`, $w_0=-1.0, w_a=-10^{-70}$): satisfies Table 1's $w_a < 0$ asymptotic TCC condition, yet reaches $\max \ln(a E(a)) = 159.589234 > N_{\mathrm{TCC}} = 138.681799$, violating the integrated TCC bound.
+| Threshold / convention | Role | $N_{\mathrm{TCC}}$ | $\|w_a\|_{\min}$ ($w_0 = -1$) | $\log_{10}\|w_a\|_{\min}$ | $\|w_a\|_{\min}$ (`DES Y6`, $w_0 = -0.82$) |
+|---|---|---:|---:|---:|---:|
+| Reheating $a_i = 10^{-29}$, reduced $M_{\mathrm{Pl,red}}$ | Early initial time | `71.90683138` | `1.202219562e-32` | `-31.92001621` | `2.306919116e-44` |
+| `arXiv:2504.07791` Eq. (16) literal | Early initial time | `73.0` | `4.029272976e-33` | `-32.39477331` | `5.160362098e-45` |
+| Reheating $a_i = 10^{-29}$, unreduced $m_{\mathrm{Pl}}$ | Early initial time | `73.51905801` | `2.397743169e-33` | `-32.62019734` | `2.534429047e-45` |
+| Rad. dom. $a_r = 4.4\times 10^{-11}$, reduced $M_{\mathrm{Pl,red}}$ | Early initial time | `114.83496759` | `2.732317187e-51` | `-50.56346889` | `6.668929074e-70` |
+| `arXiv:2504.07791` Eq. (14) literal | Early initial time | `116.4` | `5.712762595e-52` | `-51.24315382` | `7.815933248e-71` |
+| Rad. dom. $a_r = 4.4\times 10^{-11}$, unreduced $m_{\mathrm{Pl}}$ | Early initial time | `116.44719422` | `5.449416292e-52` | `-51.26365001` | `7.326623391e-71` |
+| Today $a_0 = 1$, reduced $M_{\mathrm{Pl,red}}$ | **Weak necessary only** | `138.68179908` | `1.202219562e-61` | `-60.92001621` | `4.335158399e-84` |
+| Today $a_0 = 1$, unreduced $m_{\mathrm{Pl}}$ | **Weak necessary only** | `140.29402571` | `2.397743169e-62` | `-61.62019734` | `4.762694667e-85` |
+
+   (Using $\Omega_m = 0.30, \Omega_{\mathrm{DE}} = 0.70$ as in `arXiv:2504.07791` Sec. 3.1 rescales the $w_0 = -1$ bounds by $\sqrt{0.70/0.689} = 1.0080$, i.e., $< 1\%$.) All four observational fits (`DES Y6`, `DR2+Union3`, `DR2+DESY5`, `DR2+Pantheon+`) end acceleration within $a_{\mathrm{end}} \in [1.3061, 1.8140]$ (`0.267`–`0.596` future e-folds, $\max \ln(aE) \in [0.0149, 0.1320]$), leaving margins $> 72.8$ e-folds below Eq. (16) (`73`), $> 116.2$ e-folds below Eq. (14) (`116.4`), and $> 138.5$ e-folds below the weak $a_0 = 1$ ceiling (`138.6818`).
+
+3. **Alignment with `arXiv:2504.07791` (revision-1 withdrawal).** The five revision-0 counterexamples to `arXiv:2504.07791` Table 1 are **withdrawn** in revision 1: direct inspection of `main.tex` confirms that Sec. 3 item 1 explicitly allows the phantom crossing at $a > 1$ or $a < 1$ (so the three future-crossing test points, crossing from $w < -1$ to $w > -1$ at $a_\times = 1.40$, $1.2231$, and $1.0916$, lie inside the paper's stated scope), Secs. 2.4 and 3 explicitly set aside constant $w$ (restricting to $w_a \neq 0$), and footnote 4, Sec. 3.1, and Appendix A already state the very-late-deceleration caveat.
 
 ---
 
 ## Theorem 6 — Primary-Source Direct LaTeX Audit Catalog
 
-Direct inspection of `20` arXiv LaTeX source bundles plus `2` PDFs (`astro-ph/0609591` and PDG 2025 Dark Energy Review) yields `10` verified catches (`scripts/audit_literature.py`, `data/theorem_6_literature_audit.json`):
+Direct inspection of `20` arXiv LaTeX source bundles plus `2` PDFs (`astro-ph/0609591` and PDG 2025 Dark Energy Review) yields **`9` active verified catches** (`C1`–`C4`, `C6`–`C10`; revision-0 entry `C5` withdrawn in revision 1) (`scripts/audit_literature.py`, `data/theorem_6_literature_audit.json`):
 
 | ID | Source | Location | Type | Verified finding |
 |---|---|---|---|---|
@@ -126,7 +133,7 @@ Direct inspection of `20` arXiv LaTeX source bundles plus `2` PDFs (`astro-ph/06
 | `C2` | `2503.14738` | Table 3 vs. `ALL_GCcomb_{mean,cov}.txt` | Covariance discrepancy + rounding + typo | Table 3 claims systematics included, yet official cov yields `LRG3+ELG1` $\sigma(D_V/r_d)=0.101006$ vs. $0.091$ (`+10.996%`), $r_{M,H}=-0.347233$ vs. $-0.416$ (`+0.0688`), shifting `DR2+CMBcomp+Union3` $\Delta\chi^2$ from `-14.017` to `-13.766`. `Lya` $D_M/r_d$ prints `38.988` vs. `38.988974`. Typo: `maginalizing`. |
 | `C3` | `2511.07517` | Eq. (`eq:wilk`) | Formula error | Writes `CDF_{\Delta\chi^2}(\log p | d.o.f.)` instead of `CDF_{\chi^2}(\Delta\chi^2_{ML} | d.o.f.)`. |
 | `C4` | `2511.07517` | Tables 8–9 | Nested-$\chi^2$ reporting, truncation, typos | Table 8 lists `Flat-wCDM` $\chi^2 = 2244.5 > 2244.0$ (`Flat-ΛCDM`) vs. Table 9 ML `0.0`; `Open ΛCDM` $\Delta\chi^2=-5.6$ gives $\sqrt{5.6}=2.3664$ truncated to `2.3`; typos `± +0.0037` and `Wilk's`. |
-| `C5` | `2504.07791` | Table 1 & Sec. 2.4 | Incomplete conditions | Five counterexamples `CE-A`–`CE-E` (missing $w_0>-1$, missing $w_a=0$ boundary, asymptotic vs. integrated finite-time TCC). |
+| `C5` | `2504.07791` | Secs. 2.4, 3, 3.1, fn. 4, Eqs. (14), (16), App. A | **Withdrawn (rev. 1)** | Revision-0 counterexamples withdrawn: Sec. 3 allows crossings at $a > 1$ or $a < 1$ ($a_\times \approx 1.40, 1.22, 1.09$), Secs. 2.4/3 set aside constant $w$, and fn. 4, Sec. 3.1, and App. A state the very-late-deceleration caveat; `1.2022e-61` relabeled weak necessary only. |
 | `C6` | `2503.14743` | Tables 2–3 & Eq. (`eq:mirage`) | Independent verification | All 6 Table 3 evidence rows satisfy $\ln B = \Delta\langle\ln\mathcal{L}\rangle - \Delta\langle\ln(\mathcal{P}/\pi)\rangle$ ($\le 0.01$); `s_mirage(0.3027) = -3.6592` matches `-3.66` to `0.00081`. |
 | `C7` | `2512.20832` | Eqs. (`e_pade`, `e_prioreta`) & Table 1 | Structural proof + Occam gap | $\eta_0 = 3$ equals Caldwell–Linder $w_0' = 3(1+w_0)$ identically; `3.72`-nat Occam gap reconciles `Δln Z = 5.0` vs. `4.88` on `DESY5`. |
 | `C8` | `2404.03002` | Table 0 vs. `dr1_{mean,cov}` | Clean baseline check | All 7 DESI DR1 tracers (12 observables, 5 correlations) match official files to every printed digit. |

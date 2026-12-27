@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Theorem 6: Primary-source direct LaTeX audit catalog of 19 opened arXiv papers
-(plus PDG 2025 Dark Energy Review PDF), recording 10 verified catches (C1-C10)
-backed quantitatively by Theorems 1-5.
+"""Theorem 6: Primary-source direct LaTeX audit catalog of 20 opened arXiv papers
+(plus 2 PDFs: astro-ph/0609591 and PDG 2025 Dark Energy Review), recording 9 active
+verified catches (C1-C4, C6-C10) and 1 revision-1 withdrawn entry (C5).
 """
 from __future__ import annotations
 
@@ -90,15 +90,6 @@ def main():
             ),
         },
         {
-            "id": "C5", "paper": "2504.07791", "location": "Table 1 & Sec. 2.4 (eq:FullTCC)",
-            "category": "Incomplete/insufficient theorem conditions (5 counterexamples)",
-            "summary": (
-                f"Quintom-B conditions omit w_0 > -1 for CPL/EXP/JBP (CE-A, CE-B, CE-C are pure phantom for all a <= 1); "
-                f"asymptotic TCC omits w_a = 0, w_0 > -1/3 (CE-D) and conflates t->infty deceleration with the integrated finite-time TCC bound "
-                f"|w_a| > {t5['tcc_bounds_and_counterexamples']['CPL_w0_minus1_abs_wa_min_str']} at w_0=-1 (CE-E)."
-            ),
-        },
-        {
             "id": "C6", "paper": "2503.14743", "location": "Table 2 & Table 3 (tab:best-fit2, tab:bayes) & Eq. (eq:mirage)",
             "category": "Independent quantitative verification",
             "summary": (
@@ -133,13 +124,34 @@ def main():
         },
     ]
 
+    th_map = {r["id"]: r for r in t5["tcc_bounds"]["thresholds"]}
+    withdrawn_entries = [
+        {
+            "id": "C5",
+            "paper": "2504.07791",
+            "status": "withdrawn (revision 1)",
+            "location": "Secs. 2.4, 3, 3.1, footnote 4, Table 1, Eqs. (14) & (16), and Appendix A",
+            "category": "Withdrawn in revision 1 (aligned with paper's stated scope)",
+            "summary": (
+                "Revision-0 counterexamples to arXiv:2504.07791 Table 1 were withdrawn in revision 1: "
+                "Sec. 3 item 1 explicitly allows the phantom crossing at a > 1 or a < 1 (the three future-crossing test points cross from w < -1 to w > -1 at a ~ 1.40, 1.22, and 1.09), "
+                "Secs. 2.4 and 3 explicitly set aside constant w (restricting to w_a != 0), and footnote 4, Sec. 3.1, and Appendix A already state the very-late-deceleration caveat. "
+                f"For w_0 = -1, the paper's early-initial-time thresholds give |w_a| > {th_map['eq14_eq_literal_116p4']['CPL_w0_minus1_abs_wa_min_str']} (Eq. 14, N = 116.4) "
+                f"and {th_map['eq16_eq_literal_73']['CPL_w0_minus1_abs_wa_min_str']} (Eq. 16, N = 73), whereas {th_map['today_a0_reduced_weak']['CPL_w0_minus1_abs_wa_min_str']} "
+                "(N = 138.6818, reduced M_Pl, a_0 = 1) is only a weak necessary condition from today."
+            ),
+        }
+    ]
+
     out = {
-        "theorem": "Theorem 6: Primary-source direct LaTeX audit catalog (20 arXiv e-prints + 2 PDFs; 10 verified catches)",
+        "theorem": "Theorem 6: Primary-source direct LaTeX audit catalog (20 arXiv e-prints + 2 PDFs; 9 verified catches, 1 withdrawn)",
         "source_count": len(sources),
         "latex_opened_count": sum(1 for s in sources if s["mode"] == "LaTeX source"),
         "sources": sources,
         "catch_count": len(catches),
         "catches": catches,
+        "withdrawn_count": len(withdrawn_entries),
+        "withdrawn_entries": withdrawn_entries,
     }
     OUT.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     print(f"Wrote {OUT} ({OUT.stat().st_size} bytes)")
